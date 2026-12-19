@@ -25,11 +25,9 @@ source/
 ├── vps/index.md                 # 顶部菜单页：VPS 推荐
 ├── api-relay/index.md           # 顶部菜单页：API 中转站推荐
 ├── ai-recharge/index.md         # 顶部菜单页：AI 代充推荐
-├── subscription/index.md        # 公益服务页：在线订阅转换
-├── github-proxy/index.md        # 公益服务页：Github 加速
 ├── docker-proxy/index.md        # 公益服务页：Docker 加速
-├── proxyip/index.md             # 公益服务页：ProxyIP 验证
 ├── ts-video/index.md            # 公益服务页：TS 影视
+# 公益服务其余三项为外链：在线订阅转换 sub.tatalvpai.vip、Github 加速 gh-proxy.tatalvpai.vip/gh-proxy、ProxyIP 验证 proxy.tatalvpai.vip
 ├── zerowrt/index.md             # 顶部菜单页：ZeroWrt 固件合集
 ├── scripts/index.md             # 顶部菜单页：一键脚本
 ├── img/                         # 站点级图片，只允许下面登记的 7 个文件

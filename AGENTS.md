@@ -40,7 +40,7 @@ npm run check                 # qc + build
 ## 目录速查
 
 - `source/_posts/` 文章与素材；`source/_drafts/` 草稿
-- `source/about/index.md` 关于页（普通页面）；`source/categories|tags/index.md` 固定页面（type 不要改）；顶部菜单页在 `source/airport|vps|api-relay|ai-recharge|subscription|github-proxy|docker-proxy|proxyip|ts-video|zerowrt|scripts/index.md`，菜单定义在 `_config.anzhiyu.yml` 的 `menu:`
+- `source/about/index.md` 关于页（普通页面）；`source/categories|tags/index.md` 固定页面（type 不要改）；顶部菜单页在 `source/airport|vps|api-relay|ai-recharge|docker-proxy|ts-video|zerowrt|scripts/index.md（公益服务的在线订阅转换/Github 加速/ProxyIP 验证为外链服务）`，菜单定义在 `_config.anzhiyu.yml` 的 `menu:`
 - `source/img/` 站点 Logo/横幅；favicon 在主题根目录 `themes/anzhiyu/source/favicon.ico`（已替换为站点 Logo，换 Logo 时同步替换）；`source/CNAME` 域名，不要改
 - `_config.yml` Hexo 配置；`_config.anzhiyu.yml` 主题配置
 - `.github/workflows/deploy.yml` QC + 部署；`docs/content-guide.md` 完整规范

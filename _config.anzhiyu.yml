@@ -5,10 +5,10 @@ menu:
     API 中转站推荐: /api-relay/ || anzhiyu-icon-link
     AI 代充推荐: /ai-recharge/ || anzhiyu-icon-lightbulb
   公益服务:
-    在线订阅转换: /subscription/ || anzhiyu-icon-link
-    Github 加速: /github-proxy/ || anzhiyu-icon-github
+    在线订阅转换: https://sub.tatalvpai.vip || anzhiyu-icon-link
+    Github 加速: https://gh-proxy.tatalvpai.vip/gh-proxy || anzhiyu-icon-github
     Docker 加速: /docker-proxy/ || anzhiyu-icon-shapes
-    ProxyIP 验证: /proxyip/ || anzhiyu-icon-lightbulb
+    ProxyIP 验证: https://proxy.tatalvpai.vip || anzhiyu-icon-lightbulb
     TS 影视: /ts-video/ || anzhiyu-icon-images
   ZeroWrt 固件合集: /zerowrt/
   一键脚本: /scripts/
