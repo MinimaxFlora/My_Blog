@@ -419,7 +419,7 @@ footer:
   owner:
     enable: true
     since: 2026
-  custom_text: '<span style="font-size: smaller;">探索无限，记录无界 · 喂饭干货满满 📈今日访问人数:<span id="visitCount">···</span> 📊当前在线人数:<span id="onlineCount">···</span></span>'
+  custom_text: '<span style="font-size: smaller;"><span id="quoteText">探索无限，记录无界</span><br>📈今日访问人数:<span id="visitCount">0</span> 📊当前在线人数:<span id="onlineCount">0</span></span>'
   runtime:
     enable: false
     launch_time: 04/01/2021 00:00:00 # 网站上线时间
@@ -430,7 +430,7 @@ footer:
   # 徽标部分配置项 https://shields.io/
   # https://img.shields.io/badge/CDN-jsDelivr-orange?style=flat&logo=jsDelivr
   bdageitem:
-    enable: true
+    enable: false
     list:
       - link: https://hexo.io/ #徽标指向网站链接
         shields: https://npm.elemecdn.com/anzhiyu-blog@2.1.5/img/badge/Frame-Hexo.svg #徽标API
@@ -471,7 +471,7 @@ footer:
         link: https://github.com/MinimaxFlora
         icon: anzhiyu-icon-github
   list:
-    enable: true
+    enable: false
     randomFriends: 0
     project:
       - title: 公益服务
@@ -520,9 +520,7 @@ footer:
     cc:
       enable: false
       link: /copyright
-    linkList:
-      - link: https://github.com/anzhiyu-c/hexo-theme-anzhiyu
-        text: 主题
+    linkList: []
       # - link: https://image.anheyu.com
       #   text: 图床
       # - link: https://beian.miit.gov.cn/

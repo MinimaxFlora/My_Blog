@@ -33,3 +33,17 @@
 #random-banner #skills-tags-group-all .tags-group-icon-pair .tags-group-icon:nth-child(even) {
   transform: translate(-60px);
 }
+
+/* Footer: copyright on the right, quote + counters centered. */
+#footer-bar {
+  justify-content: flex-end !important;
+}
+#footer-bar .footer-bar-right {
+  display: none !important;
+}
+.footer_custom_text {
+  text-align: center;
+}
+#quoteText {
+  transition: opacity 0.6s ease;
+}
