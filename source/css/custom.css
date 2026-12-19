@@ -35,7 +35,7 @@
 }
 
 /* Footer: copyright on the right, quote + counters centered. */
-#footer-bar {
+#footer-bar .footer-bar-links {
   justify-content: flex-end !important;
 }
 #footer-bar .footer-bar-right {
