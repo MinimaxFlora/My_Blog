@@ -2,7 +2,6 @@
 title: 关于
 date: 2026-12-19 23:46:15
 comments: false
-top_img: /img/hero.webp
 ---
 
 ## 探索无限

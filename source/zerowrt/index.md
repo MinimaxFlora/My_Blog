@@ -2,7 +2,6 @@
 title: ZeroWrt 固件合集
 date: 2026-12-20 00:24:23
 comments: false
-top_img: /img/hero.webp
 ---
 
 ## ZeroWrt 固件合集

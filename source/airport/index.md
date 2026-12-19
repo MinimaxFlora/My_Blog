@@ -2,7 +2,6 @@
 title: 机场推荐
 date: 2026-12-20 00:24:23
 comments: false
-top_img: /img/hero.webp
 ---
 
 ## 机场推荐

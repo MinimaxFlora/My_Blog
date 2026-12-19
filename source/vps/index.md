@@ -2,7 +2,6 @@
 title: VPS 推荐
 date: 2026-12-20 00:24:23
 comments: false
-top_img: /img/hero.webp
 ---
 
 ## VPS 推荐

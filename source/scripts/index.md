@@ -2,7 +2,6 @@
 title: 一键脚本
 date: 2026-12-20 00:24:23
 comments: false
-top_img: /img/hero.webp
 ---
 
 ## 一键脚本

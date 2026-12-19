@@ -1,9 +1,9 @@
 menu:
-  首页: /
-  机场推荐: /airport/
-  VPS 推荐: /vps/
-  API 中转站推荐: /api-relay/
-  AI 代充推荐: /ai-recharge/
+  站长推荐:
+    机场推荐: /airport/ || anzhiyu-icon-paper-plane
+    VPS 推荐: /vps/ || anzhiyu-icon-fire
+    API 中转站推荐: /api-relay/ || anzhiyu-icon-link
+    AI 代充推荐: /ai-recharge/ || anzhiyu-icon-lightbulb
   在线订阅转换: /subscription/
   ZeroWrt 固件合集: /zerowrt/
   一键脚本: /scripts/
@@ -134,10 +134,10 @@ avatar:
 disable_top_img: false
 
 # The banner image of home page
-index_img: "background: url(/img/hero.webp) top / cover no-repeat" # "background: url() top / cover no-repeat"
+index_img: false # "background: url() top / cover no-repeat"
 
 # If the banner of page not setting, it will show the top_img
-default_top_img: /img/hero.webp
+default_top_img: false
 
 cover:
   # display the cover or not (是否显示文章封面)
