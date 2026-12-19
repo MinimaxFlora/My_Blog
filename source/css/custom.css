@@ -16,17 +16,17 @@
   margin-left: 54%;
 }
 #random-banner #skills-tags-group-all .tags-group-wrapper {
-  margin-top: -1.2rem;
+  margin-top: 0.4rem;
 }
 
 #random-banner #skills-tags-group-all .tags-group-icon {
-  width: 150px;
-  height: 150px;
-  border-radius: 36px;
+  width: 120px;
+  height: 120px;
+  border-radius: 30px;
 }
 #random-banner #skills-tags-group-all .tags-group-icon img {
-  width: 76px;
+  width: 60px;
 }
 #random-banner #skills-tags-group-all .tags-group-icon-pair .tags-group-icon:nth-child(even) {
-  transform: translate(-75px);
+  transform: translate(-60px);
 }
