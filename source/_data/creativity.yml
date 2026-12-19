@@ -1,0 +1,50 @@
+- class_name: 技能
+  creativity_list:
+    - name: Python
+      color: '#3776ab'
+      icon: https://cdn.simpleicons.org/python/white
+    - name: Docker
+      color: '#2496ed'
+      icon: https://cdn.simpleicons.org/docker/white
+    - name: JavaScript
+      color: '#f7df1e'
+      icon: https://cdn.simpleicons.org/javascript/black
+    - name: React
+      color: '#20232a'
+      icon: https://cdn.simpleicons.org/react/61dafb
+    - name: Vue
+      color: '#42b883'
+      icon: https://cdn.simpleicons.org/vuedotjs/white
+    - name: HTML5
+      color: '#e34f26'
+      icon: https://cdn.simpleicons.org/html5/white
+    - name: CSS3
+      color: '#1572b6'
+      icon: https://cdn.simpleicons.org/css/white
+    - name: TypeScript
+      color: '#3178c6'
+      icon: https://cdn.simpleicons.org/typescript/white
+    - name: Node.js
+      color: '#339933'
+      icon: https://cdn.simpleicons.org/nodedotjs/white
+    - name: Linux
+      color: '#f5c518'
+      icon: https://cdn.simpleicons.org/linux/black
+    - name: Git
+      color: '#f05032'
+      icon: https://cdn.simpleicons.org/git/white
+    - name: GitHub
+      color: '#181717'
+      icon: https://cdn.simpleicons.org/github/white
+    - name: OpenWrt
+      color: '#00b5e2'
+      icon: https://cdn.simpleicons.org/openwrt/white
+    - name: Cloudflare
+      color: '#f38020'
+      icon: https://cdn.simpleicons.org/cloudflare/white
+    - name: Go
+      color: '#00add8'
+      icon: https://cdn.simpleicons.org/go/white
+    - name: Rust
+      color: '#000000'
+      icon: https://cdn.simpleicons.org/rust/white

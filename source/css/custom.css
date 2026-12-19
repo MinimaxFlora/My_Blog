@@ -1,24 +1,8 @@
-/* Home top banner card: dark tech-icons artwork, slowly sliding like the reference blog. */
+/* Home top banner card: dark card with the theme's sliding skill icons. */
 #random-banner {
-  position: relative;
-  overflow: hidden;
   background: #17181d !important;
 }
-#random-banner::before {
-  content: '';
-  position: absolute;
-  inset: -6% -14%;
-  background: url('/img/banner-icons.webp') center / cover no-repeat;
-  animation: banner-slide 16s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@keyframes banner-slide {
-  from { transform: translateX(-3.5%) translateY(1.5%) scale(1.04); }
-  to { transform: translateX(3.5%) translateY(-1.5%) scale(1.1); }
-}
-#random-banner .banners-title,
-#random-banner .tags-group-all,
-#random-banner #random-hover {
+#random-banner .banners-title {
   position: relative;
   z-index: 2;
 }
@@ -26,7 +10,4 @@
 #random-banner .banners-title-small {
   color: #fff !important;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
-}
-#random-banner .tags-group-icon-pair .tags-group-icon {
-  background: rgba(255, 255, 255, 0.92);
 }
