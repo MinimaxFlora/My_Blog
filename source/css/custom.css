@@ -1,9 +1,12 @@
 /* Home top banner card: dark card, sliding skill icons on the right like the reference blog. */
 #random-banner {
+  background: var(--anzhiyu-card-bg) !important;
+}
+[data-theme='dark'] #random-banner {
   background: #17181d !important;
 }
-#random-banner .banners-title-big,
-#random-banner .banners-title-small {
+[data-theme='dark'] #random-banner .banners-title-big,
+[data-theme='dark'] #random-banner .banners-title-small {
   color: #fff !important;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }

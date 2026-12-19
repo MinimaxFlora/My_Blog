@@ -419,7 +419,7 @@ footer:
   owner:
     enable: true
     since: 2026
-  custom_text: 探索无限，记录无界 · 喂饭干货满满
+  custom_text: '<span style="font-size: smaller;">探索无限，记录无界 · 喂饭干货满满 📈今日访问人数:<span id="visitCount">···</span> 📊当前在线人数:<span id="onlineCount">···</span></span>'
   runtime:
     enable: false
     launch_time: 04/01/2021 00:00:00 # 网站上线时间
@@ -451,21 +451,21 @@ footer:
     enable: true
     centerImg: /img/logo-192.png
     left:
+      - title: email
+        link: mailto:minimaxflora@gmail.com
+        icon: anzhiyu-icon-envelope
+      - title: X
+        link: https://x.com/NneySlkeoo
+        icon: anzhiyu-icon-dove
       - title: RSS
         link: /atom.xml
         icon: anzhiyu-icon-rss
-      - title: 分类
-        link: /categories/
-        icon: anzhiyu-icon-shapes
-      - title: 标签
-        link: /tags/
-        icon: anzhiyu-icon-hashtag
     right:
       - title: Telegram
         link: https://t.me/tswxgroup
         icon: anzhiyu-icon-paper-plane
-      - title: TS 影视
-        link: https://moon.tatalvpai.vip
+      - title: Youtube
+        link: https://www.youtube.com/@nneyslke
         icon: anzhiyu-icon-play
       - title: Github
         link: https://github.com/MinimaxFlora
@@ -1248,7 +1248,7 @@ inject:
 
   bottom:
     # 自定义js
-    # - <script src="/js/xxx"></script>
+    - <script defer src="/js/stats.js"></script>
 
 # CDN
 # Don't modify the following settings unless you know how they work
