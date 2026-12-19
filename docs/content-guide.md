@@ -28,14 +28,16 @@ source/
 # 公益服务其余三项为外链：在线订阅转换 sub.tatalvpai.vip、Github 加速 gh-proxy.tatalvpai.vip/gh-proxy/、Docker 加速 dc.tatalvpai.vip、ProxyIP 验证 proxy.tatalvpai.vip、TS 影视 moon.tatalvpai.vip（MoonTV）
 ├── zerowrt/index.md             # 顶部菜单页：ZeroWrt 固件合集
 ├── scripts/index.md             # 顶部菜单页：一键脚本
-├── img/                         # 站点级图片，只允许下面登记的 7 个文件
+├── css/custom.css               # 站点自定义样式（首页卡片等）
+├── img/                         # 站点级图片，只允许下面登记的 8 个文件
 │   ├── logo-512.png             # 站点 Logo / 头像
 │   ├── logo-192.png             # 导航栏 Logo
 │   ├── apple-touch-icon.png
 │   ├── favicon-32x32.png
 │   ├── favicon-16x16.png
 │   ├── hero.webp                # 首页/页头横幅
-│   └── background.webp          # 全站背景图
+│   ├── background.webp          # 全站背景图
+│   └── banner-icons.webp        # 首页顶部卡片背景图
 ├── CNAME                        # 自定义域名 blog.tatalvpai.vip，不要改
 ├── robots.txt
 └── manifest.json

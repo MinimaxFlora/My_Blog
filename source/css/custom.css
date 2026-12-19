@@ -1,0 +1,12 @@
+/* Home top banner card: dark tech-icons artwork like the reference blog. */
+#random-banner {
+  background: url('/img/banner-icons.webp') center / cover no-repeat #17181d !important;
+}
+#random-banner .banners-title-big,
+#random-banner .banners-title-small {
+  color: #fff !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+#random-banner .tags-group-icon-pair .tags-group-icon {
+  background: rgba(255, 255, 255, 0.92);
+}
