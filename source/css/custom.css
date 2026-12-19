@@ -1,4 +1,4 @@
-/* Home top banner card: dark card with the theme's sliding skill icons, two rows visible. */
+/* Home top banner card: dark card, sliding skill icons on the right like the reference blog. */
 #random-banner {
   background: #17181d !important;
 }
@@ -11,17 +11,10 @@
 #random-banner:hover .banners-title {
   opacity: 0;
 }
+/* Icons occupy the right side only; the title area stays clear. */
+#random-banner #skills-tags-group-all {
+  margin-left: 44%;
+}
 #random-banner #skills-tags-group-all .tags-group-wrapper {
-  margin-top: 2.2rem;
-}
-#random-banner #skills-tags-group-all .tags-group-icon {
-  width: 104px;
-  height: 104px;
-  border-radius: 26px;
-}
-#random-banner #skills-tags-group-all .tags-group-icon img {
-  width: 54px;
-}
-#random-banner #skills-tags-group-all .tags-group-icon-pair .tags-group-icon:nth-child(even) {
-  transform: translate(-52px);
+  margin-top: 0.6rem;
 }
