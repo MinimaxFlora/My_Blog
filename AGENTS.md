@@ -1,0 +1,46 @@
+# AGENTS.md — 探索无限（My_Blog）
+
+给在本仓库工作的 Agent 的快速上手。完整规范见 [`docs/content-guide.md`](docs/content-guide.md)，
+与本文冲突时以 content-guide 为准。
+
+## 这是什么
+
+MinimaxFlora 的个人博客「探索无限」，Hexo + AnZhiYu 主题，GitHub Pages 部署，
+域名 <https://blog.tatalvpai.vip>。推送 `main` 后 GitHub Actions 自动 QC、构建、部署。
+
+## 铁律
+
+1. **一篇文章 = 一个 `.md` + 一个同名素材文件夹**，都在 `source/_posts/`：
+   `my-post.md` + `my-post/`（封面 `cover.webp` 和正文图 `01-xxx.webp` 全放里面）。
+   文章图片不许放 `source/img/`（那是站点级图片，只允许已登记的 7 个文件），
+   不许外链图片，正文图片只能用 `{% asset_img 文件名 说明文字 %}`。
+2. **front-matter 必填**：`title` / `date` / `updated`（`YYYY-MM-DD HH:mm:ss`）/
+   `categories`（只能选 技术/教程/随笔/生活/资源/公告，≤2）/ `tags`（1–5）/
+   `description`（50–120 字）/ `cover: cover.webp`。模板：`scaffolds/post.md`。
+3. **slug** 是小写英文 kebab-case 文件名，发布后不改名。
+4. 正文从 `##` 开始，代码块标注语言，不留 TODO。
+5. **推送前必须** `npm run qc && npm run build` 全绿，并本地 `npm run server` 目视检查。
+   QC 在 `tools/qc.mjs`（注意：不能放 `scripts/`，Hexo 会自动加载那个目录）。
+6. 不提交 `public/`、`node_modules/`；不手动部署、不用 `hexo deploy`；
+   主题在仓库 `themes/anzhiyu/`（vendored，不要再装 npm 主题包，
+   配置在 `_config.anzhiyu.yml`）；不把任何密钥写进仓库。
+7. 改内容规范时，`docs/content-guide.md`、`tools/qc.mjs`、`scaffolds/` 三处同步改。
+
+## 常用命令
+
+```bash
+npm install
+npm run new -- my-post-slug   # 新文章（自动建同名素材文件夹）
+npm run qc                    # 内容 QC
+npm run build                 # 构建到 public/
+npm run server                # 本地预览 http://localhost:4000
+npm run check                 # qc + build
+```
+
+## 目录速查
+
+- `source/_posts/` 文章与素材；`source/_drafts/` 草稿
+- `source/about/index.md` 关于页（普通页面）；`source/categories|tags/index.md` 固定页面（type 不要改）；顶部菜单页在 `source/airport|vps|api-relay|ai-recharge|subscription|zerowrt|scripts/index.md`，菜单定义在 `_config.anzhiyu.yml` 的 `menu:`
+- `source/img/` 站点 Logo/横幅；favicon 在主题根目录 `themes/anzhiyu/source/favicon.ico`（已替换为站点 Logo，换 Logo 时同步替换）；`source/CNAME` 域名，不要改
+- `_config.yml` Hexo 配置；`_config.anzhiyu.yml` 主题配置
+- `.github/workflows/deploy.yml` QC + 部署；`docs/content-guide.md` 完整规范

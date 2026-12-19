@@ -1,0 +1,122 @@
+# Hexo Configuration
+# Docs: https://hexo.io/docs/configuration.html
+# Content rules for this site: docs/content-guide.md (read it before adding posts)
+
+# Site
+title: 探索无限
+subtitle: '探索无限，记录无界'
+description: '探索无限 — MinimaxFlora 的个人博客，记录技术、教程与生活。'
+keywords: '探索无限,MinimaxFlora,博客,Hexo,AnZhiYu,技术,教程'
+author: MinimaxFlora
+language: zh-CN
+timezone: Asia/Shanghai
+
+# URL
+url: https://blog.tatalvpai.vip
+root: /
+permalink: posts/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+# Every post owns a same-name asset folder: source/_posts/<slug>.md + source/_posts/<slug>/
+# All images for a post must live in that folder. See docs/content-guide.md.
+post_asset_folder: true
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# Home page setting
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+
+# Category & Tag
+default_category: uncategorized
+category_map:
+tag_map:
+
+# Metadata elements
+meta_generator: true
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'mtime'
+
+# Pagination
+per_page: 10
+pagination_dir: page
+
+# Include / Exclude file(s)
+include:
+exclude:
+ignore:
+
+# Extensions
+theme: anzhiyu
+
+# Feed (hexo-generator-feed)
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  hub:
+  content: true
+  content_limit: 140
+  content_limit_delim: ' '
+  order_by: -date
+  icon: /img/logo-512.png
+  autodiscovery: true
+  template:
+
+# Sitemap (hexo-generator-sitemap)
+sitemap:
+  path: sitemap.xml
+  rel: false
+  tags: true
+  categories: true
+
+# Local search (hexo-generator-searchdb), consumed by AnZhiYu local_search
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: striptags
+
+# Deployment is handled by GitHub Actions (.github/workflows/deploy.yml).
+# Do not use `hexo deploy`.
+deploy:
+  type: ''

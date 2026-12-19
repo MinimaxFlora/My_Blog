@@ -1,0 +1,42 @@
+{
+  "dependencies": {
+    "hexo": "^8.1.2",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-feed": "^4.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-searchdb": "^1.5.0",
+    "hexo-generator-sitemap": "^3.0.1",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.1",
+    "hexo-renderer-pug": "^3.0.0",
+    "hexo-renderer-stylus": "^3.0.1",
+    "hexo-wordcount": "^6.0.1"
+  },
+  "description": "探索无限 — MinimaxFlora 的个人博客（Hexo + AnZhiYu）",
+  "devDependencies": {
+    "hexo-server": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "homepage": "https://blog.tatalvpai.vip",
+  "name": "my-blog",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MinimaxFlora/My_Blog.git"
+  },
+  "scripts": {
+    "build": "hexo generate",
+    "check": "npm run qc && npm run build",
+    "clean": "hexo clean",
+    "new": "hexo new",
+    "qc": "node tools/qc.mjs",
+    "server": "hexo server"
+  },
+  "version": "1.0.0"
+}

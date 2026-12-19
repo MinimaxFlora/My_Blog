@@ -1,0 +1,71 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: QC and build
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Content QC
+        run: npm run qc
+
+      - name: Build site
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+          test -s public/index.html
+          test -s public/atom.xml
+          test -s public/sitemap.xml
+          grep -qx 'blog.tatalvpai.vip' public/CNAME
+          grep -q '探索无限' public/index.html
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request' && github.repository == 'MinimaxFlora/My_Blog'
+        uses: actions/configure-pages@v6.0.0
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.repository == 'MinimaxFlora/My_Blog'
+        uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: public
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'MinimaxFlora/My_Blog'
+    needs: build
+    runs-on: ubuntu-26.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
