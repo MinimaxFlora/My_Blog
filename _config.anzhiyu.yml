@@ -419,7 +419,7 @@ footer:
   owner:
     enable: true
     since: 2026
-  custom_text: 探索无限，记录无界
+  custom_text: 探索无限，记录无界 · 喂饭干货满满
   runtime:
     enable: false
     launch_time: 04/01/2021 00:00:00 # 网站上线时间
@@ -430,7 +430,7 @@ footer:
   # 徽标部分配置项 https://shields.io/
   # https://img.shields.io/badge/CDN-jsDelivr-orange?style=flat&logo=jsDelivr
   bdageitem:
-    enable: false
+    enable: true
     list:
       - link: https://hexo.io/ #徽标指向网站链接
         shields: https://npm.elemecdn.com/anzhiyu-blog@2.1.5/img/badge/Frame-Hexo.svg #徽标API
@@ -441,77 +441,79 @@ footer:
       # - link: https://www.dogecloud.com/
       #   shields: https://npm.elemecdn.com/anzhiyu-blog@2.2.0/img/badge/CDN-多吉云-3693F3.svg
       #   message: 本站使用多吉云为静态资源提供CDN加速
-      # - link: https://github.com/
-      #   shields: https://npm.elemecdn.com/anzhiyu-blog@2.1.5/img/badge/Source-Github.svg
-      #   message: 本站项目由Github托管
-      # - link: http://creativecommons.org/licenses/by-nc-sa/4.0/
-      #   shields: https://npm.elemecdn.com/anzhiyu-blog@2.2.0/img/badge/Copyright-BY-NC-SA.svg
-      #   message: 本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可
+      - link: https://github.com/MinimaxFlora/My_Blog
+        shields: https://npm.elemecdn.com/anzhiyu-blog@2.1.5/img/badge/Source-Github.svg
+        message: 本站项目由Github托管
+      - link: http://creativecommons.org/licenses/by-nc-sa/4.0/
+        shields: https://npm.elemecdn.com/anzhiyu-blog@2.2.0/img/badge/Copyright-BY-NC-SA.svg
+        message: 本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可
   socialBar:
-    enable: false
-    centerImg:
+    enable: true
+    centerImg: /img/logo-192.png
     left:
-      # - title: email
-      #   link: mailto:anzhiyu-c@qq.com
-      #   icon: anzhiyu-icon-envelope
-      # - title: 微博
-      #   link: https://weibo.com/u/6378063631
-      #   icon: anzhiyu-icon-weibo
-      # - title: facebook
-      #   link: https://www.facebook.com/profile.php?id=100092208016287&sk=about
-      #   icon: anzhiyu-icon-facebook1
-      # - title: RSS
-      #   link: atom.xml
-      #   icon: anzhiyu-icon-rss
+      - title: RSS
+        link: /atom.xml
+        icon: anzhiyu-icon-rss
+      - title: 分类
+        link: /categories/
+        icon: anzhiyu-icon-shapes
+      - title: 标签
+        link: /tags/
+        icon: anzhiyu-icon-hashtag
     right:
-      # - title: Github
-      #   link: https://github.com/anzhiyu-c
-      #   icon: anzhiyu-icon-github
-      # - title: Bilibili
-      #   link: https://space.bilibili.com/372204786
-      #   icon: anzhiyu-icon-bilibili
-      # - title: 抖音
-      #   link: https://v.douyin.com/DwCpMEy/
-      #   icon: anzhiyu-icon-tiktok
-      # - title: CC
-      #   link: /copyright
-      #   icon: anzhiyu-icon-copyright-line
+      - title: Telegram
+        link: https://t.me/tswxgroup
+        icon: anzhiyu-icon-paper-plane
+      - title: TS 影视
+        link: https://moon.tatalvpai.vip
+        icon: anzhiyu-icon-play
+      - title: Github
+        link: https://github.com/MinimaxFlora
+        icon: anzhiyu-icon-github
   list:
-    enable: false
-    randomFriends: 3
+    enable: true
+    randomFriends: 0
     project:
-      # - title: 服务
-      #   links:
-      #     - title: 51la统计
-      #       link: https://v6.51.la/
-      #     - title: 十年之约
-      #       link: https://www.foreverblog.cn/
-      #     - title: 开往
-      #       link: https://github.com/travellings-link/travellings
-      # - title: 主题
-      #   links:
-      #     - title: 文档
-      #       link: /docs/
-      #     - title: 源码
-      #       link: https://github.com/anzhiyu-c/hexo-theme-anzhiyu
-      #     - title: 更新日志
-      #       link: /update/
-      # - title: 导航
-      #   links:
-      #     - title: 即刻短文
-      #       link: /essay/
-      #     - title: 友链文章
-      #       link: /fcircle/
-      #     - title: 留言板
-      #       link: /comments/
-      # - title: 协议
-      #   links:
-      #     - title: 隐私协议
-      #       link: /privacy/
-      #     - title: Cookies
-      #       link: /cookies/
-      #     - title: 版权协议
-      #       link: /copyright/
+      - title: 公益服务
+        links:
+          - title: 在线订阅转换
+            link: https://sub.tatalvpai.vip
+          - title: Github 加速
+            link: https://gh-proxy.tatalvpai.vip/gh-proxy/
+          - title: Docker 加速
+            link: https://dc.tatalvpai.vip
+          - title: ProxyIP 验证
+            link: https://proxy.tatalvpai.vip
+          - title: TS 影视
+            link: https://moon.tatalvpai.vip
+      - title: 站长推荐
+        links:
+          - title: 机场推荐
+            link: /airport/
+          - title: VPS 推荐
+            link: /vps/
+          - title: API 中转站推荐
+            link: /api-relay/
+          - title: AI 代充推荐
+            link: /ai-recharge/
+      - title: 项目
+        links:
+          - title: ZeroWrt 固件合集
+            link: /zerowrt/
+          - title: 一键脚本
+            link: /scripts/
+          - title: GitHub
+            link: https://github.com/MinimaxFlora
+      - title: 导航
+        links:
+          - title: 归档
+            link: /archives/
+          - title: 分类
+            link: /categories/
+          - title: 标签
+            link: /tags/
+          - title: 关于
+            link: /about/
   footerBar:
     enable: true
     authorLink: /
