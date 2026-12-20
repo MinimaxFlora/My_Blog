@@ -13,6 +13,8 @@ cover: cover.webp
 
 ### 赔钱机场：直连机场
 
+{% btn https://xn--mes358aby2apfg.com/register?code=1xTdqSQF&cover=sfw,访问 赔钱机场,,blue larger %}
+
 ## 机场特点
 
 - VLESS + Hysteria2 双协议，全直连架构，电信/联通/移动三网优化
@@ -34,9 +36,6 @@ cover: cover.webp
 - 只提供订阅链接，没有官方客户端
 - 建议先月付，不要大额预付
 
-## 注册信息
-
-{% btn https://xn--mes358aby2apfg.com/register?code=1xTdqSQF&cover=sfw,访问 赔钱机场,,blue larger %}
 
 ## 套餐情况
 

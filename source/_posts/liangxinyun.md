@@ -15,6 +15,8 @@ cover: cover.webp
 
 ### 良心云：直连机场
 
+{% btn https://xn--9kqz23b19z.com/#/register?code=AqoXtTTm,访问 良心云,,blue larger %}
+
 ## 机场特点
 
 - VLESS + Hysteria2 双协议，43 个节点（VLESS 28 个：港 5 / 新 8 / 日 5 / 美高速 5 / 洛杉矶 2 / 英 2 / 台 1；Hy2 15 个：新加坡专线 4 / 日本专线 4 / 英国伦敦 2 / 美国 5），一年内从 23 个翻倍
@@ -43,9 +45,6 @@ cover: cover.webp
 - 美国部分节点 IP 风险值很高，不要拿去注册高风控账号
 - 同名仿冒站很多，请从本文链接进入
 
-## 注册信息
-
-{% btn https://xn--9kqz23b19z.com/#/register?code=AqoXtTTm,访问 良心云,,blue larger %}
 
 ## 套餐情况
 

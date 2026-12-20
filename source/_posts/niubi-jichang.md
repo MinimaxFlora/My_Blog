@@ -13,6 +13,8 @@ cover: cover.webp
 
 ### 牛逼机场：中转 + 直连机场
 
+{% btn https://666.66jc.top/#/login?code=ejlCVlH9,访问 牛逼机场,,blue larger %}
+
 ## 机场特点
 
 - 国际中转 + 直连线路，节点覆盖香港、新加坡、日本、台湾、韩国、美国、德国等地区
@@ -34,9 +36,6 @@ cover: cover.webp
 - 备用地址：5.6bcloud.top
 - 建议先月付试用，不要大额预付
 
-## 注册信息
-
-{% btn https://666.66jc.top/#/login?code=ejlCVlH9,访问 牛逼机场,,blue larger %}
 
 ## 套餐情况
 

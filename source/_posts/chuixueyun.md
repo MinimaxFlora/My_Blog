@@ -13,6 +13,8 @@ cover: cover.webp
 
 ### 吹雪云：直连机场
 
+{% btn https://xn--9kqs1lo79d.com/#/register?code=GivBCh9D,访问 吹雪云,,blue larger %}
+
 ## 机场特点
 
 - VLESS + Reality 协议，全节点 1.0x 流量倍率，没有热门节点高倍率扣流量的套路
@@ -34,9 +36,6 @@ cover: cover.webp
 - UDP 使用 UoT 封装并屏蔽部分端口，游戏与 SSH 用户注意
 - 新机场有跑路风险，只建议月付
 
-## 注册信息
-
-{% btn https://xn--9kqs1lo79d.com/#/register?code=GivBCh9D,访问 吹雪云,,blue larger %}
 
 ## 套餐情况
 
