@@ -208,6 +208,15 @@ for (const slug of slugs) {
   }
   if (/<img\s/i.test(body)) err(where, '正文不允许直接写 <img> 标签，用 {% asset_img %}');
 
+  // Button tag: {% btn url,文字,图标,样式 %} — fields are comma-separated,
+  // a missing comma glues the text into the URL and renders an empty button.
+  for (const m of body.matchAll(/\{%\s*btn\s+([^%]*?)%\}/g)) {
+    const [url = '', text = ''] = m[1].split(',').map((v) => v.trim());
+    if (!url || /\s/.test(url) || !text) {
+      err(where, `btn 按钮语法错误，应为 {% btn 链接,按钮文字,,blue larger %}（链接与文字之间必须有逗号）：${m[0]}`);
+    }
+  }
+
   // Orphan / oversized / badly named assets.
   if (existsSync(assetDir)) {
     for (const name of readdirSync(assetDir)) {

@@ -18,7 +18,8 @@ MinimaxFlora 的个人博客「探索无限」，Hexo + AnZhiYu 主题，GitHub 
    `categories`（只能选 技术/教程/随笔/生活/资源/公告/机场测评，≤2）/ `tags`（1–5）/
    `description`（50–120 字）/ `cover: cover.webp`。模板：`scaffolds/post.md`。
 3. **slug** 是小写英文 kebab-case 文件名，发布后不改名。
-4. 正文从 `##` 开始，代码块标注语言，不留 TODO。
+4. 正文从 `##` 开始，代码块标注语言，不留 TODO。跳转按钮
+   `{% btn 链接,按钮文字,,blue larger %}` 链接与文字之间必须有逗号（QC 强制）。
 5. **推送前必须** `npm run qc && npm run build` 全绿，并本地 `npm run server` 目视检查。
    QC 在 `tools/qc.mjs`（注意：不能放 `scripts/`，Hexo 会自动加载那个目录）。
 6. 不提交 `public/`、`node_modules/`；不手动部署、不用 `hexo deploy`；
