@@ -56,4 +56,20 @@
 }
 #article-container h3 + a.btn-anzhiyu {
   vertical-align: middle;
+  background: #fff0f5 !important;
+  color: #c2185b !important;
+  border: 2px dashed #f48fb1;
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-weight: 700;
+  transform: rotate(1.5deg);
+  box-shadow: 0 4px 12px rgba(194, 24, 91, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+#article-container h3 + a.btn-anzhiyu:hover {
+  transform: rotate(0) translateY(-2px);
+  box-shadow: 0 8px 18px rgba(194, 24, 91, 0.22);
+}
+#article-container h3:has(+ a.btn-anzhiyu) .headerlink {
+  display: none;
 }
