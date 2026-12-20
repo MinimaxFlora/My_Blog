@@ -3,7 +3,7 @@ title: Rattle：Anthropic 为 AI 时代设计的编程语言，代码不仅要�
 date: 2026-12-20 17:30:00
 updated: 2026-12-20 17:45:00
 categories:
-  - 技术
+  - AI科普
 tags: [Anthropic, Rattle, AI 编程, 形式化验证]
 description: Anthropic 开源 Rattle，一门面向 AI 时代的 Rust 风格编程语言：程序要带机器可检查的数学证明，从源码一路验证到 x86 可执行文件字节。
 cover: cover.webp

@@ -81,7 +81,7 @@ title: 文章标题
 date: 2026-12-19 23:46:15
 updated: 2026-12-19 23:46:15
 categories:
-  - 技术
+  - AI科普
 tags:
   - Hexo
   - 教程
@@ -107,7 +107,7 @@ keywords: 关键词一,关键词二
 
 允许的分类（新增分类必须先改本文和 `tools/qc.mjs` 的 `ALLOWED_CATEGORIES`）：
 
-`技术` / `教程` / `随笔` / `生活` / `资源` / `公告` / `机场测评`
+`AI科普` / `教程` / `随笔` / `生活` / `资源` / `公告` / `机场测评`
 
 文件名（slug）规则（QC 强制）：小写英文 kebab-case，只用字母、数字、连字符，
 如 `openwrt-pppoe-fix.md`。发布后不要改 slug，改了 URL 就变、旧链接失效；

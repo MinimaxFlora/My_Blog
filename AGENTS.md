@@ -15,7 +15,7 @@ MinimaxFlora 的个人博客「探索无限」，Hexo + AnZhiYu 主题，GitHub 
    文章图片不许放 `source/img/`（那是站点级图片，只允许已登记的 7 个文件），
    不许外链图片，正文图片只能用 `{% asset_img 文件名 说明文字 %}`。
 2. **front-matter 必填**：`title` / `date` / `updated`（`YYYY-MM-DD HH:mm:ss`）/
-   `categories`（只能选 技术/教程/随笔/生活/资源/公告/机场测评，≤2）/ `tags`（1–5）/
+   `categories`（只能选 AI科普/教程/随笔/生活/资源/公告/机场测评，≤2）/ `tags`（1–5）/
    `description`（50–120 字）/ `cover: cover.webp`。模板：`scaffolds/post.md`。
 3. **slug** 是小写英文 kebab-case 文件名，发布后不改名。
 4. 正文从 `##` 开始，代码块标注语言，不留 TODO。跳转按钮
