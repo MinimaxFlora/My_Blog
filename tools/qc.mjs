@@ -216,6 +216,17 @@ for (const slug of slugs) {
       err(where, `btn 按钮语法错误，应为 {% btn 链接,按钮文字,,blue larger %}（链接与文字之间必须有逗号）：${m[0]}`);
     }
   }
+  // Airport reviews: the register button (invite link) sits right after the
+  // opening "### 名称：直连机场" heading so readers find the entry at once;
+  // the pink sticker style in custom.css relies on that adjacency.
+  if (categories.includes('机场测评')) {
+    if (!/^###\s+[^\n]*机场[^\n]*\n\s*\{%\s*btn\s/m.test(body)) {
+      err(where, '机场测评的注册按钮必须紧跟文章开头的「### 名称：直连机场」分类标题（邀请链接，粉色贴纸同行样式）');
+    }
+    if (/^##\s+注册信息\s*$/m.test(body)) {
+      err(where, '机场测评不要再单独写「注册信息」章节，注册按钮统一放文章开头分类标题后');
+    }
+  }
 
   // Orphan / oversized / badly named assets.
   if (existsSync(assetDir)) {

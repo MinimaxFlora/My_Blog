@@ -134,6 +134,18 @@ keywords: 关键词一,关键词二
   {% btn https://example.com/register?code=xxx,访问 示例,,blue larger %}
   ```
 
+- 机场测评的注册入口统一放在文章开头（QC 强制）：`### 名称：直连机场`
+  （或中转 + 直连等分类标题）的下一行紧跟注册按钮，按钮链接必须用站长的
+  邀请/返佣链接，不要换成官网首页；不要再单独写「注册信息」章节。
+  粉色贴纸样式由 `source/css/custom.css` 的 `h3 + a.btn-anzhiyu` 规则实现，
+  依赖标题与按钮在渲染后相邻，中间不要插入段落或其他内容：
+
+  ```markdown
+  ### 示例云：直连机场
+
+  {% btn https://example.com/register?code=xxx,访问 示例云,,blue larger %}
+  ```
+
 - 代码块必须标注语言，如 ` ```bash `（QC 强制）；命令和配置要可复制、已验证。
 - 不许留 `TODO` / `TBD` / 占位文字（QC 强制）。
 - 引用外部资料给出处链接；转载或翻译必须注明原作者和原文链接并确认授权。
