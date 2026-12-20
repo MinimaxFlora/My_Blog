@@ -36,7 +36,7 @@ cover: cover.webp
 
 ## 注册信息
 
-{% btn https://666.66jc.top/#/login?code=ejlCVlH9 访问 牛逼机场,,blue larger %}
+{% btn https://666.66jc.top/#/login?code=ejlCVlH9,访问 牛逼机场,,blue larger %}
 
 ## 套餐情况
 

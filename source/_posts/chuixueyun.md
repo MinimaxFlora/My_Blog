@@ -36,7 +36,7 @@ cover: cover.webp
 
 ## 注册信息
 
-{% btn https://xn--9kqs1lo79d.com/#/register?code=GivBCh9D 访问 吹雪云,,blue larger %}
+{% btn https://xn--9kqs1lo79d.com/#/register?code=GivBCh9D,访问 吹雪云,,blue larger %}
 
 ## 套餐情况
 

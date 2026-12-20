@@ -36,7 +36,7 @@ cover: cover.webp
 
 ## 注册信息
 
-{% btn https://xn--mes358aby2apfg.com/register?code=1xTdqSQF&cover=sfw 访问 赔钱机场,,blue larger %}
+{% btn https://xn--mes358aby2apfg.com/register?code=1xTdqSQF&cover=sfw,访问 赔钱机场,,blue larger %}
 
 ## 套餐情况
 

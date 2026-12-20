@@ -45,7 +45,7 @@ cover: cover.webp
 
 ## 注册信息
 
-{% btn https://xn--9kqz23b19z.com/#/register?code=AqoXtTTm 访问 良心云,,blue larger %}
+{% btn https://xn--9kqz23b19z.com/#/register?code=AqoXtTTm,访问 良心云,,blue larger %}
 
 ## 套餐情况
 
