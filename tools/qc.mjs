@@ -7,7 +7,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const POSTS_DIR = join(ROOT, 'source/_posts');
 const SITE_IMG_DIR = join(ROOT, 'source/img');
 const DOMAIN = 'blog.tatalvpai.vip';
-const ALLOWED_CATEGORIES = ['技术', '教程', '随笔', '生活', '资源', '公告'];
+const ALLOWED_CATEGORIES = ['技术', '教程', '随笔', '生活', '资源', '公告', '机场测评'];
 const IMAGE_EXTS = ['.webp', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.avif'];
 const SITE_IMAGES = [
   'logo-512.png',

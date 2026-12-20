@@ -1,6 +1,6 @@
 menu:
   站长推荐:
-    机场推荐: /airport/ || anzhiyu-icon-paper-plane
+    机场推荐: /categories/机场测评/ || anzhiyu-icon-paper-plane
     VPS 推荐: /vps/ || anzhiyu-icon-fire
     API 中转站推荐: /api-relay/ || anzhiyu-icon-link
     AI 代充推荐: /ai-recharge/ || anzhiyu-icon-lightbulb
