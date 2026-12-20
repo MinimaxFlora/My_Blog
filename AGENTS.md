@@ -29,6 +29,9 @@ MinimaxFlora 的个人博客「探索无限」，Hexo + AnZhiYu 主题，GitHub 
    主题在仓库 `themes/anzhiyu/`（vendored，不要再装 npm 主题包，
    配置在 `_config.anzhiyu.yml`）；不把任何密钥写进仓库。
 7. 改内容规范时，`docs/content-guide.md`、`tools/qc.mjs`、`scaffolds/` 三处同步改。
+8. **站名与机场入口**（QC 强制）：导航站名是「探索无限」（`_config.yml` 的
+   `title: 探索无限 Blog` 只用于浏览器标签）；菜单、页脚、首页卡片三处
+   「机场推荐」都直达 `/categories/机场测评/`，不许再建 `/airport/` 中转页。
 
 ## 常用命令
 

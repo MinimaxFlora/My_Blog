@@ -96,6 +96,16 @@ for (const [pattern, msg] of [
   if (!pattern.test(config)) err('_config.yml', msg);
 }
 if (read('source/CNAME').trim() !== DOMAIN) err('source/CNAME', `内容必须是 ${DOMAIN}`);
+// Nav shows the short site name; config.title (with Blog) is only for the tab title.
+if (!/\.title 探索无限\s*$/m.test(read('themes/anzhiyu/layout/includes/header/nav.pug'))) {
+  err('themes/anzhiyu/layout/includes/header/nav.pug', '导航站名必须是「探索无限」，不要用 config.title');
+}
+// Every 机场推荐 entry goes straight to the category list; no /airport/ relay page.
+const themeConfig = read('_config.anzhiyu.yml');
+if (themeConfig.includes('/airport/')) err('_config.anzhiyu.yml', '机场推荐必须直达 /categories/机场测评/，不许指向 /airport/ 中转页');
+if ((themeConfig.match(/\/categories\/机场测评\//g) ?? []).length < 3) {
+  err('_config.anzhiyu.yml', '菜单、页脚、首页卡片三处机场推荐都必须指向 /categories/机场测评/');
+}
 // The vendored theme's favicon.ico (themes/anzhiyu/source/) is replaced with
 // the site logo; check it exists so the tab icon never falls back.
 for (const name of SITE_IMAGES) {
