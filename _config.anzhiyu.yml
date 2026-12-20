@@ -489,7 +489,7 @@ footer:
       - title: 站长推荐
         links:
           - title: 机场推荐
-            link: /airport/
+            link: /categories/机场测评/
           - title: VPS 推荐
             link: /vps/
           - title: API 中转站推荐
@@ -1047,7 +1047,7 @@ home_top:
   siteText: blog.tatalvpai.vip
   category:
     - name: 机场推荐
-      path: /airport/
+      path: /categories/机场测评/
       shadow: var(--anzhiyu-shadow-blue)
       class: blue
       icon: anzhiyu-icon-dove

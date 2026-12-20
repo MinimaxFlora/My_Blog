@@ -119,7 +119,7 @@ for (const scaffold of ['scaffolds/post.md', 'scaffolds/page.md', 'scaffolds/dra
 }
 // Nothing but the known site files may sit in source/ root.
 for (const name of readdirSync(join(ROOT, 'source'))) {
-  const allowed = ['_posts', '_drafts', '_data', 'about', 'categories', 'tags', 'airport', 'vps', 'api-relay', 'ai-recharge', 'zerowrt', 'scripts', 'img', 'css', 'js', 'CNAME', 'robots.txt', 'manifest.json'];
+  const allowed = ['_posts', '_drafts', '_data', 'about', 'categories', 'tags', 'vps', 'api-relay', 'ai-recharge', 'zerowrt', 'scripts', 'img', 'css', 'js', 'CNAME', 'robots.txt', 'manifest.json'];
   if (!allowed.includes(name)) err(`source/${name}`, 'source 根目录不允许放未登记的文件/目录，见 docs/content-guide.md');
 }
 

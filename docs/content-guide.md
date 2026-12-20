@@ -21,7 +21,6 @@ source/
 ├── about/index.md               # 关于页
 ├── categories/index.md          # 分类页（type: categories，不要改）
 ├── tags/index.md                # 标签页（type: tags，不要改）
-├── airport/index.md             # 顶部菜单页：机场推荐
 ├── vps/index.md                 # 顶部菜单页：VPS 推荐
 ├── api-relay/index.md           # 顶部菜单页：API 中转站推荐
 ├── ai-recharge/index.md         # 顶部菜单页：AI 代充推荐
