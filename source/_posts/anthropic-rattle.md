@@ -72,6 +72,7 @@ Rattle 仓库不只是一门语言，还包括：
 
 参考资料：
 
+- [anthropics/rattle — GitHub 官方仓库](https://github.com/anthropics/rattle)
 - [Anthropic 开源 Rattle，证明代码正确到 x86 字节](https://growthengineer.ai/news/anthropic-open-sources-rattle-a-language-that-proves-code-correct-down-to-x86)
 - [Anthropic 发布 Rattle，把代码证明做到最后一个字节](https://maccus.fr/en/anthropic-rattle-language/)
 - [Anthropic Rattle：为证明 AI 代码正确而生的 Rust 风格语言](https://aifrontierpost.com/articles/anthropic-rattle-rust-like-verified-language-dec18/)
