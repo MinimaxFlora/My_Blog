@@ -47,3 +47,13 @@
 #quoteText {
   transition: opacity 0.6s ease;
 }
+
+/* Airport register button sits inline after the category heading. */
+#article-container h3:has(+ a.btn-anzhiyu) {
+  display: inline-block;
+  margin-right: 16px;
+  vertical-align: middle;
+}
+#article-container h3 + a.btn-anzhiyu {
+  vertical-align: middle;
+}
