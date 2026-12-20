@@ -10,6 +10,7 @@
       quoteEl.textContent = cached.text;
     } else {
       fetch('https://v1.hitokoto.cn/?c=d&c=i&c=k')
+        .catch(function () { return fetch('https://international.v1.hitokoto.cn/?c=d&c=i&c=k'); })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           var text = d.hitokoto + (d.from_who || d.from ? ' —— ' + (d.from_who || d.from) : '');
