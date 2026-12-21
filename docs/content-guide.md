@@ -43,6 +43,7 @@ source/
 │   ├── afdian.png               # 爱发电图标（技术支持页）
 │   ├── gmail.svg                # Gmail 官方图标（技术支持页）
 │   ├── telegram.svg             # Telegram 官方图标（技术支持页）
+│   ├── card-frame.png           # 卡片边框（技术支持页）
 ├── CNAME                        # 自定义域名 blog.tatalvpai.vip，不要改
 ├── robots.txt
 └── manifest.json
