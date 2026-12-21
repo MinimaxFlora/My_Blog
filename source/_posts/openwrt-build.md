@@ -59,7 +59,7 @@ sed -i 's/192.168.1.1/192.168.188.1/' package/base-files/files/bin/config_genera
 
 改之前先 `grep -n "timezone\|192.168" package/base-files/files/bin/config_generate` 确认行内容，不同版本写法可能略有差异。
 
-## 内核 hash 对齐（Vermagic）
+## 第四步：内核 hash 对齐（Vermagic）
 
 自己编译的固件，内核 hash 默认和官方不一样，结果就是官方软件源里的 `kmod-*` 内核模块装不上，报错类似：
 
@@ -97,7 +97,7 @@ sed -i -e 's/^\(.\).*vermagic$/\1cp $(TOPDIR)\/.vermagic $(LINUX_DIR)\/.vermagic
 
 我的三个软件源（opkg / package / docker.tatalvpai.vip）走的是另一条路：用对应官方版本的 SDK 编译，SDK 里自带官方内核配置和 vermagic，编出来的 kmod 天然和官方 hash 一致。官方小版本一更新，hash 就变，源要跟着重编，所以每次官方发新版我都先重编软件源、再发固件。
 
-## 第四步：更新并安装 feeds
+## 第五步：更新并安装 feeds
 
 feeds 是 OpenWrt 的软件包仓库集合，LuCI 界面和绝大多数插件都在 feeds 里，不在主源码里：
 
@@ -112,7 +112,7 @@ feeds 是 OpenWrt 的软件包仓库集合，LuCI 界面和绝大多数插件都
 
 小技巧：`feeds.conf.default` 默认走 `git.openwrt.org`，国内比较慢，可以把源地址换成 GitHub 镜像（`github.com/openwrt/packages.git` 等），注意保留文件里每行末尾的 commit 锁定值，那是和当前版本对齐的，不要删。
 
-## 第五步：选目标和软件包（menuconfig）
+## 第六步：选目标和软件包（menuconfig）
 
 ```bash
 make menuconfig
@@ -142,7 +142,7 @@ make menuconfig
 
 注意包的状态区别：想刷完就有的选 `*`；只想编出来以后手动装的选 `M`。内核模块如果选 `M` 又不装进固件，刷完是装不上的，因为内核哈希对不上——要么编进固件，要么用同版本 SDK 单独编。
 
-## 第六步：下载源码包
+## 第七步：下载源码包
 
 ```bash
 make download -j$(nproc)
@@ -155,7 +155,7 @@ find dl -size -1024c -exec rm -f {} \;
 make download -j$(nproc)
 ```
 
-## 第七步：开始编译
+## 第八步：开始编译
 
 ```bash
 make -j$(nproc) V=s
@@ -169,7 +169,7 @@ make -j$(nproc) V=s
 make -j1 V=s
 ```
 
-## 第八步：找固件
+## 第九步：找固件
 
 编译成功后，固件在：
 
@@ -190,7 +190,7 @@ bin/targets/<架构>/<子平台>/
 - **磁盘满了**：构建目录很吃空间，`make clean` 清产物，`make dirclean` 清得更彻底（工具链也删，下次重编工具链）
 - **改了配置想重来**：删掉 `.config` 重新 menuconfig；想保存配置就把 `.config` 备份出来，下次放回去 `make defconfig` 展开
 - **下载卡住**：多半是网络问题，配代理或换镜像后重跑 `make download`
-- **插件选不到**：feeds 没更新安装，或者第三方源没加对，回到第三步
+- **插件选不到**：feeds 没更新安装，或者第三方源没加对，回到第五步
 - **刷完没界面**：menuconfig 里忘了勾 luci，或者主题包没选对
 
 
