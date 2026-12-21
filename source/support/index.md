@@ -21,7 +21,7 @@ comments: false
 <a href="https://t.me/MomoFlora" target="_blank" rel="noopener">@MomoFlora</a>
 </div>
 <div class="support-card">
-<div class="support-icon"><img class="nolazyload" src="/img/afdian.png" alt="爱发电" width="28" height="28"></div><h3>爱发电</h3>
+<div class="support-icon"><img class="nolazyload" src="/img/afdian.png" alt="爱发电"></div><h3>爱发电</h3>
 <p>赞助支持，或付费咨询在此下单。</p>
 <a href="https://afdian.com/a/kejizero" target="_blank" rel="noopener">afdian.com/a/kejizero</a>
 </div>
