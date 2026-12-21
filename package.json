@@ -11,6 +11,7 @@
     "hexo-renderer-marked": "^7.0.1",
     "hexo-renderer-pug": "^3.0.0",
     "hexo-renderer-stylus": "^3.0.1",
+    "hexo-theme-anzhiyu": "github:MinimaxFlora/hexo-theme-anzhiyu#master",
     "hexo-wordcount": "^6.0.1"
   },
   "description": "探索无限 — MinimaxFlora 的个人博客（Hexo + AnZhiYu）",

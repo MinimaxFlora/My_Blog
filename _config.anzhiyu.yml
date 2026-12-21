@@ -1243,9 +1243,7 @@ dynamicEffect:
 # Insert the code to head (before '</head>' tag) and the bottom (before '</body>' tag)
 # 插入代码到头部 </head> 之前 和 底部 </body> 之前
 inject:
-  head:
-    # 自定义css
-    - <link rel="stylesheet" href="/css/custom.css">
+  head: []
 
   bottom:
     # 自定义js

@@ -11,7 +11,7 @@ MinimaxFlora 的个人博客，记录技术、教程与生活。向未知出发�
 ## 技术栈
 
 - [Hexo](https://hexo.io/) 静态博客框架
-- [AnZhiYu](https://github.com/anzhiyu-c/hexo-theme-anzhiyu) 主题（vendored 在 `themes/anzhiyu/`，配置在 `_config.anzhiyu.yml`）
+- [AnZhiYu](https://github.com/anzhiyu-c/hexo-theme-anzhiyu) 主题 fork：[MinimaxFlora/hexo-theme-anzhiyu](https://github.com/MinimaxFlora/hexo-theme-anzhiyu)（npm git 依赖引入，配置在 `_config.anzhiyu.yml`，定制直接改主题源码）
 - GitHub Actions 构建 + GitHub Pages 部署，自定义域名 `blog.tatalvpai.vip`
 - 本地搜索、RSS（`atom.xml`）、站点地图（`sitemap.xml`）、暗色模式
 

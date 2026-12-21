@@ -31,7 +31,6 @@ source/
 ├── zerowrt/index.md             # ZeroWrt 固件合集页（不在菜单）
 ├── scripts/index.md             # 一键脚本页（不在菜单）
 ├── _data/creativity.yml         # 首页卡片滑动技能图标
-├── css/custom.css               # 站点自定义样式（首页卡片等）
 ├── img/                         # 站点级图片，只允许下面登记的 8 个文件
 │   ├── logo-512.png             # 站点 Logo / 头像
 │   ├── logo-192.png             # 导航栏 Logo
@@ -140,7 +139,7 @@ keywords: 关键词一,关键词二
 - 机场测评的注册入口统一放在文章开头（QC 强制）：`### 名称：直连机场`
   （或中转 + 直连等分类标题）的下一行紧跟注册按钮，按钮链接必须用站长的
   邀请/返佣链接，不要换成官网首页；不要再单独写「注册信息」章节。
-  黄色图钉便利贴样式由 `source/css/custom.css` 的 `h3 + a.btn-anzhiyu` 规则实现，
+  黄色图钉便利贴样式由主题 fork 的 `h3 + a.btn-anzhiyu` 规则实现，
   依赖标题与按钮在渲染后相邻，中间不要插入段落或其他内容：
 
   ```markdown
@@ -167,7 +166,7 @@ keywords: 关键词一,关键词二
 
 ## 6. 站点级素材
 
-Logo、favicon、横幅在 `source/img/`，清单见第 1 节。换 Logo 时同名覆盖这 7 个文件，并同步替换主题根目录 `themes/anzhiyu/source/favicon.ico` 和 `themes/anzhiyu/source/img/favicon.ico`（Logo 本体为透明底，apple-touch-icon 除外，它在 iOS 上必须不透明；favicon 可用 Logo 局部裁切保证小尺寸清晰）
+Logo、favicon、横幅在 `source/img/`，清单见第 1 节。换 Logo 时同名覆盖这 7 个文件，并同步替换主题 fork 里的 `source/favicon.ico` 和 `source/img/favicon.ico`（Logo 本体为透明底，apple-touch-icon 除外，它在 iOS 上必须不透明；favicon 可用 Logo 局部裁切保证小尺寸清晰）
 （尺寸不变），不要新增文件名；`_config.anzhiyu.yml` 里的引用路径不要改。
 新增站点级图片必须先在本文登记并同步 `tools/qc.mjs` 的 `SITE_IMAGES`。
 
@@ -176,7 +175,7 @@ Logo、favicon、横幅在 `source/img/`，清单见第 1 节。换 Logo 时同�
 | 文件 | 管什么 | 注意 |
 | --- | --- | --- |
 | `_config.yml` | Hexo 站点配置：标题、URL、permalink、插件 | `post_asset_folder: true` 和 `permalink: posts/:title/` 不许改（QC 强制） |
-| `_config.anzhiyu.yml` | AnZhiYu 主题配置：菜单、头像、搜索、页脚 | 主题本体在仓库 `themes/anzhiyu/`（vendored），favicon 已替换为站点 Logo |
+| `_config.anzhiyu.yml` | AnZhiYu 主题配置：菜单、头像、搜索、页脚 | 主题是 MinimaxFlora/hexo-theme-anzhiyu fork，npm 依赖引入，定制直接改主题源码 |
 | `package.json` / `package-lock.json` | 依赖 | 升级依赖后必须本地 `npm run check` 通过再推；Dependabot 每周提 PR |
 | `.github/workflows/deploy.yml` | QC + 构建 + 部署 Pages | 推送 `main` 自动发布；PR 只跑 QC 和构建 |
 | `tools/qc.mjs` | 内容 QC | 与本文同步维护 |

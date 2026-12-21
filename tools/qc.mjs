@@ -98,8 +98,8 @@ for (const [pattern, msg] of [
 }
 if (read('source/CNAME').trim() !== DOMAIN) err('source/CNAME', `内容必须是 ${DOMAIN}`);
 // Nav shows the short site name; config.title (with Blog) is only for the tab title.
-if (!/\.title 探索无限\s*$/m.test(read('themes/anzhiyu/layout/includes/header/nav.pug'))) {
-  err('themes/anzhiyu/layout/includes/header/nav.pug', '导航站名必须是「探索无限」，不要用 config.title');
+if (!/\.title 探索无限\s*$/m.test(read('node_modules/hexo-theme-anzhiyu/layout/includes/header/nav.pug'))) {
+  err('node_modules/hexo-theme-anzhiyu/layout/includes/header/nav.pug', '导航站名必须是「探索无限」，不要用 config.title');
 }
 // Every 机场推荐 entry goes straight to the category list; no /airport/ relay page.
 const themeConfig = read('_config.anzhiyu.yml');
@@ -107,12 +107,12 @@ if (themeConfig.includes('/airport/')) err('_config.anzhiyu.yml', '机场推荐�
 if ((themeConfig.match(/\/categories\/机场测评\//g) ?? []).length < 3) {
   err('_config.anzhiyu.yml', '菜单、页脚、首页卡片三处机场推荐都必须指向 /categories/机场测评/');
 }
-// The vendored theme's favicon.ico (themes/anzhiyu/source/) is replaced with
+// The theme fork's favicon.ico (node_modules/hexo-theme-anzhiyu/source/) is replaced with
 // the site logo; check it exists so the tab icon never falls back.
 for (const name of SITE_IMAGES) {
   if (!existsSync(join(SITE_IMG_DIR, name))) err(`source/img/${name}`, '站点图片缺失');
 }
-if (!existsSync(join(ROOT, 'themes/anzhiyu/source/favicon.ico'))) err('themes/anzhiyu/source/favicon.ico', '主题根目录 favicon 缺失（应为站点 Logo 图标）');
+if (!existsSync(join(ROOT, 'node_modules/hexo-theme-anzhiyu/source/favicon.ico'))) err('node_modules/hexo-theme-anzhiyu/source/favicon.ico', '主题根目录 favicon 缺失（应为站点 Logo 图标）');
 for (const name of readdirSync(SITE_IMG_DIR)) {
   if (!SITE_IMAGES.includes(name)) {
     err(`source/img/${name}`, 'source/img 只放站点级图片；文章图片必须放进该文章的素材文件夹');
@@ -229,7 +229,7 @@ for (const slug of slugs) {
   }
   // Airport reviews: the register button (invite link) sits right after the
   // opening "### 名称：直连机场" heading so readers find the entry at once;
-  // the yellow pushpin sticky-note style in custom.css relies on that adjacency.
+  // the yellow pushpin sticky-note style in the theme relies on that adjacency.
   if (categories.includes('机场测评')) {
     if (!/^###\s+[^\n]*机场[^\n]*\n\s*\{%\s*btn\s/m.test(body)) {
       err(where, '机场测评的注册按钮必须紧跟文章开头的「### 名称：直连机场」分类标题（邀请链接，黄色图钉便利贴同行样式）');

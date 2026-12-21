@@ -26,8 +26,9 @@ MinimaxFlora 的个人博客「探索无限」，Hexo + AnZhiYu 主题，GitHub 
 5. **推送前必须** `npm run qc && npm run build` 全绿，并本地 `npm run server` 目视检查。
    QC 在 `tools/qc.mjs`（注意：不能放 `scripts/`，Hexo 会自动加载那个目录）。
 6. 不提交 `public/`、`node_modules/`；不手动部署、不用 `hexo deploy`；
-   主题在仓库 `themes/anzhiyu/`（vendored，不要再装 npm 主题包，
-   配置在 `_config.anzhiyu.yml`）；不把任何密钥写进仓库。
+   主题是 MinimaxFlora/hexo-theme-anzhiyu fork（npm git 依赖引入，
+   配置在 `_config.anzhiyu.yml`）；主题定制直接改 fork 源码并推送，
+   不要在博客仓库叠覆盖 CSS/兼容层；不把任何密钥写进仓库。
 7. 改内容规范时，`docs/content-guide.md`、`tools/qc.mjs`、`scaffolds/` 三处同步改。
 8. **站名与机场入口**（QC 强制）：导航站名是「探索无限」（`_config.yml` 的
    `title: 探索无限 Blog` 只用于浏览器标签）；菜单、页脚、首页卡片三处
@@ -48,6 +49,6 @@ npm run check                 # qc + build
 
 - `source/_posts/` 文章与素材；`source/_drafts/` 草稿
 - `source/about/index.md` 关于页（普通页面）；`source/categories|tags/index.md` 固定页面（type 不要改）；顶部菜单页在 `source/vps|api-relay|ai-recharge|zerowrt|scripts/index.md（公益服务的在线订阅转换/Github 加速/Docker 加速/ProxyIP 验证/TS 影视（MoonTV）为外链服务）`，菜单定义在 `_config.anzhiyu.yml` 的 `menu:`
-- `source/img/` 站点 Logo/横幅；favicon 在主题根目录 `themes/anzhiyu/source/favicon.ico`（已替换为站点 Logo，换 Logo 时同步替换）；`source/CNAME` 域名，不要改
+- `source/img/` 站点 Logo/横幅；favicon 在主题 fork 根目录 `source/favicon.ico`（已替换为站点 Logo，换 Logo 时同步替换）；`source/CNAME` 域名，不要改
 - `_config.yml` Hexo 配置；`_config.anzhiyu.yml` 主题配置
 - `.github/workflows/deploy.yml` QC + 部署；`docs/content-guide.md` 完整规范
