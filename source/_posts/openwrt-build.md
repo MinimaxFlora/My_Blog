@@ -156,68 +156,43 @@ bin/targets/<架构>/<子平台>/
 - **刷完没界面**：menuconfig 里忘了勾 luci，或者主题包没选对
 
 
-## 内核 hash 对齐：为什么 kmod 装不上
+## 内核 hash 对齐（Vermagic）
 
-这是自己编译最容易踩的坑，必须单独说清楚。
-
-OpenWrt 的每个内核模块包（`kmod-*`）都绑定一个**内核 hash**，官方叫 vermagic。它由内核版本加内核配置算出来，写在 `kernel` 包的版本号里，形如 `6.12.122~a1b2c3d4...-r1`，中间那串就是 hash。安装 kmod 时系统会核对：包要求的 hash 和当前运行内核的 hash 不一致，直接拒绝安装，报错类似：
+自己编译的固件，内核 hash 默认和官方不一样，结果就是官方软件源里的 `kmod-*` 内核模块装不上，报错类似：
 
 ```text
 Cannot satisfy the following dependencies for kmod-xxx:
-    kernel (= 6.12.122~a1b2c3d4...-r1)
+    kernel (= 6.12.122~4ccadfe0a10b67abfe7925d582844108-r1)
 ```
 
-所以会出现这种情况：固件刷好了，官方软件源里的 kmod 却一个都装不上。原因就是你编的内核配置和官方不一样，hash 对不上。改了任何内核相关选项（驱动、内核功能、内核补丁），hash 都会变；只改用户态软件包（LuCI 插件等）不会变。
+这个 hash 官方叫 **vermagic**，写在 `kernel` 包版本号 `~` 后面。它本来由内核配置算出来，配置差一点 hash 就完全不同。解决办法不是把配置改到和官方一模一样，而是编译前直接把官方的 vermagic 写进源码，让自己编出来的内核顶着官方的 hash，这样官方源的 kmod 就能装。
 
-### 怎么和官方对齐
-
-想让自己的固件能直接装官方源的 kmod，编译时用官方的构建配置，不要自己乱改内核选项：
+在源码根目录执行（以 x86_64 为例，其他架构把 `x86/64` 换成自己的目标目录）：
 
 ```bash
-# 以 x86_64、25.12.7 为例，下载官方构建配置
-wget https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/config.buildinfo -O .config
-wget https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/feeds.buildinfo -O feeds.conf
-./scripts/feeds update -a
-./scripts/feeds install -a
-make defconfig
+# 取最新稳定版版本号
+latest_version="$(curl -s https://github.com/openwrt/openwrt/tags | grep -Eo "v[0-9\.]+\-*r*c*[0-9]*.tar.gz" | sed -n '/[2-9][5-9]/p' | sed -n 1p | sed 's/v//g' | sed 's/.tar.gz//g')"
+
+# 下载官方该目标的 profiles.json，里面有官方内核的 vermagic
+wget https://downloads.openwrt.org/releases/${latest_version}/targets/x86/64/profiles.json
+jq -r '.linux_kernel.vermagic' profiles.json > .vermagic
+
+# 让构建系统用这份 .vermagic，而不是自己算
+sed -i -e 's/^\(.\).*vermagic$/\1cp $(TOPDIR)\/.vermagic $(LINUX_DIR)\/.vermagic/' include/kernel-defaults.mk
 ```
 
-`config.buildinfo` 是官方编这个版本时用的完整 `.config`，`feeds.buildinfo` 锁定了 feeds 的具体 commit。用这套配置展开后，只在 menuconfig 里增删用户态软件包，不要动内核选项，编出来的内核 hash 就和官方一致，官方源的 kmod 能直接装。
+三步分别在干什么：
 
-其他架构把路径里的 `x86/64` 换成自己的目标目录即可，目录名和 `bin/targets/` 下的一致。
+1. 第一条从 GitHub tags 页抓最新稳定版号（比如 `25.12.7`），免得每次手动改
+2. 官方每个目标目录下的 `profiles.json` 记录了该版本内核的 `version` 和 `vermagic`，`jq` 把 vermagic 提取到源码根目录的 `.vermagic` 文件
+3. `include/kernel-defaults.mk` 里原本有一行是构建时自己生成 vermagic 的命令，这条 `sed` 把它换成直接复制 `.vermagic` 到内核构建目录，等于强制对齐官方 hash
 
-### 怎么查 hash 对没对上
+注意两点：
 
-在路由器上看当前内核的 hash：
+- 版本要对上：源码 checkout 的 tag、profiles.json 的版本、之后要装 kmod 的官方源版本，三者必须是同一个小版本（比如都是 25.12.7）
+- 这是「顶 hash」不是「真一致」：如果自己改了内核配置（加驱动、改内核功能），hash 虽然对齐了，官方 kmod 装得上但不保证能正常加载，内核 ABI 变了照样出问题。只增删用户态软件包时用这招最稳
 
-```bash
-opkg info kernel | grep Version
-```
-
-看官方源里 kmod 要求的 hash（以官方源为例）：
-
-```bash
-wget -qO- https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/packages/Packages | grep -A2 '^Package: kernel$'
-```
-
-两边 `~` 后面那串一致，就能装；不一致，说明内核配置动过，要么按上面的方法用官方配置重编，要么自己编 kmod。
-
-### 自己编 kmod 的正确方式
-
-如果固件内核就是改过的，kmod 必须用**同一份源码、同一份配置**编，或者用官方对应版本的 SDK 编（前提是固件内核和官方一致）：
-
-```bash
-# 官方 SDK 在 downloads.openwrt.org 对应版本 targets 目录下
-# 解压后在 SDK 目录里放包、选包、编译
-./scripts/feeds update -a
-./scripts/feeds install -a
-make menuconfig   # 选要编的 kmod
-make package/<包名>/compile V=s
-```
-
-我的三个软件源（opkg / package / docker.tatalvpai.vip）就是用对应官方版本的 SDK 编的，所以里面的 kmod 能装到同版本官方固件和 ZeroWrt 上；官方小版本一更新（比如 25.12.6 → 25.12.7），内核 hash 变了，源也要跟着重编，这就是为什么每次官方发新版我都要先重编软件源、再发固件。
-
-一句话总结：**kmod 只认 hash 不认版本号，内核配置和官方一致才能装官方 kmod，改了内核就必须自己编 kmod。**
+我的三个软件源（opkg / package / docker.tatalvpai.vip）走的是另一条路：用对应官方版本的 SDK 编译，SDK 里自带官方内核配置和 vermagic，编出来的 kmod 天然和官方 hash 一致。官方小版本一更新，hash 就变，源要跟着重编，所以每次官方发新版我都先重编软件源、再发固件。
 
 ## 进阶：只编单个包
 
