@@ -13,17 +13,17 @@ comments: false
 <div class="support-card">
 <div class="support-icon"><img class="nolazyload" src="/img/gmail.svg" alt="Gmail"></div><h3>邮箱</h3>
 <p>问题描述、日志和截图发邮箱，注明项目名称。</p>
-<a href="mailto:minimaxflora@gmail.com">minimaxflora@gmail.com</a>
+<a href="mailto:minimaxflora@gmail.com">点击跳转</a>
 </div>
 <div class="support-card">
 <div class="support-icon"><img class="nolazyload" src="/img/telegram.svg" alt="Telegram"></div><h3>Telegram</h3>
 <p>日常咨询和紧急问题，回复更快。</p>
-<a href="https://t.me/MomoFlora" target="_blank" rel="noopener">@MomoFlora</a>
+<a href="https://t.me/MomoFlora" target="_blank" rel="noopener">点击跳转</a>
 </div>
 <div class="support-card">
 <div class="support-icon"><img class="nolazyload" src="/img/afdian.png" alt="爱发电"></div><h3>爱发电</h3>
 <p>赞助支持，或付费咨询在此下单。</p>
-<a href="https://afdian.com/a/kejizero" target="_blank" rel="noopener">afdian.com/a/kejizero</a>
+<a href="https://afdian.com/a/kejizero" target="_blank" rel="noopener">点击跳转</a>
 </div>
 </div>
 
