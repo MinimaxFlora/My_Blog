@@ -11,12 +11,12 @@ comments: false
 
 <div class="support-grid">
 <div class="support-card">
-<div class="support-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><h3>邮箱</h3>
+<div class="support-icon"><img class="nolazyload" src="/img/gmail.svg" alt="Gmail"></div><h3>邮箱</h3>
 <p>问题描述、日志和截图发邮箱，注明项目名称。</p>
 <a href="mailto:minimaxflora@gmail.com">minimaxflora@gmail.com</a>
 </div>
 <div class="support-card">
-<div class="support-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div><h3>Telegram</h3>
+<div class="support-icon"><img class="nolazyload" src="/img/telegram.svg" alt="Telegram"></div><h3>Telegram</h3>
 <p>日常咨询和紧急问题，回复更快。</p>
 <a href="https://t.me/MomoFlora" target="_blank" rel="noopener">@MomoFlora</a>
 </div>
