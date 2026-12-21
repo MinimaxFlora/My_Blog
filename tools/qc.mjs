@@ -88,7 +88,7 @@ for (const file of ['_config.yml', '_config.anzhiyu.yml', 'package.json', 'packa
 }
 const config = read('_config.yml');
 for (const [pattern, msg] of [
-  [/^title: 探索无限 Blog$/m, '_config.yml title 必须是「探索无限 Blog」'],
+  [/^title: 探索无限$/m, '_config.yml title 必须是「探索无限」'],
   [/^url: https:\/\/blog\.tatalvpai\.vip$/m, '_config.yml url 必须是 https://blog.tatalvpai.vip'],
   [/^theme: anzhiyu$/m, '_config.yml theme 必须是 anzhiyu'],
   [/^post_asset_folder: true$/m, 'post_asset_folder 必须为 true（文章素材按文章分文件夹）'],
@@ -97,9 +97,9 @@ for (const [pattern, msg] of [
   if (!pattern.test(config)) err('_config.yml', msg);
 }
 if (read('source/CNAME').trim() !== DOMAIN) err('source/CNAME', `内容必须是 ${DOMAIN}`);
-// Nav shows the short site name; config.title (with Blog) is only for the tab title.
-if (!/\.title 探索无限\s*$/m.test(read('node_modules/hexo-theme-anzhiyu/layout/includes/header/nav.pug'))) {
-  err('node_modules/hexo-theme-anzhiyu/layout/includes/header/nav.pug', '导航站名必须是「探索无限」，不要用 config.title');
+// Nav site name comes from config.title, which is exactly 探索无限.
+if (!/\.title #\[=config\.title\]\s*$/m.test(read('node_modules/hexo-theme-anzhiyu/layout/includes/header/nav.pug'))) {
+  err('node_modules/hexo-theme-anzhiyu/layout/includes/header/nav.pug', '导航站名必须用 config.title');
 }
 // Every 机场推荐 entry goes straight to the category list; no /airport/ relay page.
 const themeConfig = read('_config.anzhiyu.yml');

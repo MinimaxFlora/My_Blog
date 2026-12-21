@@ -30,8 +30,7 @@ MinimaxFlora 的个人博客「探索无限」，Hexo + AnZhiYu 主题，GitHub 
    配置在 `_config.anzhiyu.yml`）；主题定制直接改 fork 源码并推送，
    不要在博客仓库叠覆盖 CSS/兼容层；不把任何密钥写进仓库。
 7. 改内容规范时，`docs/content-guide.md`、`tools/qc.mjs`、`scaffolds/` 三处同步改。
-8. **站名与机场入口**（QC 强制）：导航站名是「探索无限」（`_config.yml` 的
-   `title: 探索无限 Blog` 只用于浏览器标签）；菜单、页脚、首页卡片三处
+8. **站名与机场入口**（QC 强制）：导航站名是「探索无限」（`_config.yml` 的 `title: 探索无限`，主题用 `#[=config.title]` 显示）；菜单、页脚、首页卡片三处
    「机场推荐」都直达 `/categories/机场测评/`，不许再建 `/airport/` 中转页。
 
 ## 常用命令
