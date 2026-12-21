@@ -10,8 +10,9 @@ menu:
     Docker 加速: https://dc.tatalvpai.vip || anzhiyu-icon-shapes
     ProxyIP 验证: https://proxy.tatalvpai.vip || anzhiyu-icon-lightbulb
     TS 影视: https://moon.tatalvpai.vip || anzhiyu-icon-images
-  ZeroWrt 固件合集: /zerowrt/
-  一键脚本: /scripts/
+  开源项目汇总: /projects/
+  技术支持: /support/
+  商业洽谈: /business/
 
 # nav相关配置
 nav:
@@ -498,10 +499,12 @@ footer:
             link: /ai-recharge/
       - title: 项目
         links:
-          - title: ZeroWrt 固件合集
-            link: /zerowrt/
-          - title: 一键脚本
-            link: /scripts/
+          - title: 开源项目汇总
+            link: /projects/
+          - title: 技术支持
+            link: /support/
+          - title: 商业洽谈
+            link: /business/
           - title: GitHub
             link: https://github.com/MinimaxFlora
       - title: 导航
@@ -1056,8 +1059,8 @@ home_top:
       shadow: var(--anzhiyu-shadow-red)
       class: red
       icon: anzhiyu-icon-fire
-    - name: 一键脚本
-      path: /scripts/
+    - name: 开源项目汇总
+      path: /projects/
       shadow: var(--anzhiyu-shadow-green)
       class: green
       icon: anzhiyu-icon-book
