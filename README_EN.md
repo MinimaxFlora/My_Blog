@@ -11,7 +11,7 @@ MinimaxFlora's personal blog about technology, tutorials, and life.
 ## Stack
 
 - [Hexo](https://hexo.io/) static site generator
-- [AnZhiYu](https://github.com/anzhiyu-c/hexo-theme-anzhiyu) theme (vendored in `themes/anzhiyu/`, configured in `_config.anzhiyu.yml`)
+- [AnZhiYu](https://github.com/anzhiyu-c/hexo-theme-anzhiyu) theme fork: [MinimaxFlora/hexo-theme-anzhiyu](https://github.com/MinimaxFlora/hexo-theme-anzhiyu) (npm git dependency, configured in `_config.anzhiyu.yml`)
 - GitHub Actions build + GitHub Pages deployment on `blog.tatalvpai.vip`
 - Local search, RSS (`atom.xml`), sitemap, dark mode
 
