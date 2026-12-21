@@ -87,10 +87,18 @@
   display: none;
 }
 
-/* Author avatar frame overlay */
+/* Avatar frame overlays the author card; clear the theme's white disc so no rim shows inside the frame. */
 .card-info .author-info-avatar {
   position: relative;
   overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.card-info .author-info-avatar .avatar-img {
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 .card-info .author-info-avatar::after {
   content: '';
@@ -99,10 +107,4 @@
   background: url('/img/avatar-frame.png') center / contain no-repeat;
   pointer-events: none;
   z-index: 2;
-}
-.card-info .author-info-avatar,
-.card-info .author-info-avatar .avatar-img {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
 }
