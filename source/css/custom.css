@@ -100,3 +100,9 @@
   pointer-events: none;
   z-index: 2;
 }
+.card-info .author-info-avatar,
+.card-info .author-info-avatar .avatar-img {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
