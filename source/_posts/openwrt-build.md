@@ -155,6 +155,70 @@ bin/targets/<架构>/<子平台>/
 - **插件选不到**：feeds 没更新安装，或者第三方源没加对，回到第三步
 - **刷完没界面**：menuconfig 里忘了勾 luci，或者主题包没选对
 
+
+## 内核 hash 对齐：为什么 kmod 装不上
+
+这是自己编译最容易踩的坑，必须单独说清楚。
+
+OpenWrt 的每个内核模块包（`kmod-*`）都绑定一个**内核 hash**，官方叫 vermagic。它由内核版本加内核配置算出来，写在 `kernel` 包的版本号里，形如 `6.12.122~a1b2c3d4...-r1`，中间那串就是 hash。安装 kmod 时系统会核对：包要求的 hash 和当前运行内核的 hash 不一致，直接拒绝安装，报错类似：
+
+```text
+Cannot satisfy the following dependencies for kmod-xxx:
+    kernel (= 6.12.122~a1b2c3d4...-r1)
+```
+
+所以会出现这种情况：固件刷好了，官方软件源里的 kmod 却一个都装不上。原因就是你编的内核配置和官方不一样，hash 对不上。改了任何内核相关选项（驱动、内核功能、内核补丁），hash 都会变；只改用户态软件包（LuCI 插件等）不会变。
+
+### 怎么和官方对齐
+
+想让自己的固件能直接装官方源的 kmod，编译时用官方的构建配置，不要自己乱改内核选项：
+
+```bash
+# 以 x86_64、25.12.7 为例，下载官方构建配置
+wget https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/config.buildinfo -O .config
+wget https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/feeds.buildinfo -O feeds.conf
+./scripts/feeds update -a
+./scripts/feeds install -a
+make defconfig
+```
+
+`config.buildinfo` 是官方编这个版本时用的完整 `.config`，`feeds.buildinfo` 锁定了 feeds 的具体 commit。用这套配置展开后，只在 menuconfig 里增删用户态软件包，不要动内核选项，编出来的内核 hash 就和官方一致，官方源的 kmod 能直接装。
+
+其他架构把路径里的 `x86/64` 换成自己的目标目录即可，目录名和 `bin/targets/` 下的一致。
+
+### 怎么查 hash 对没对上
+
+在路由器上看当前内核的 hash：
+
+```bash
+opkg info kernel | grep Version
+```
+
+看官方源里 kmod 要求的 hash（以官方源为例）：
+
+```bash
+wget -qO- https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/packages/Packages | grep -A2 '^Package: kernel$'
+```
+
+两边 `~` 后面那串一致，就能装；不一致，说明内核配置动过，要么按上面的方法用官方配置重编，要么自己编 kmod。
+
+### 自己编 kmod 的正确方式
+
+如果固件内核就是改过的，kmod 必须用**同一份源码、同一份配置**编，或者用官方对应版本的 SDK 编（前提是固件内核和官方一致）：
+
+```bash
+# 官方 SDK 在 downloads.openwrt.org 对应版本 targets 目录下
+# 解压后在 SDK 目录里放包、选包、编译
+./scripts/feeds update -a
+./scripts/feeds install -a
+make menuconfig   # 选要编的 kmod
+make package/<包名>/compile V=s
+```
+
+我的三个软件源（opkg / package / docker.tatalvpai.vip）就是用对应官方版本的 SDK 编的，所以里面的 kmod 能装到同版本官方固件和 ZeroWrt 上；官方小版本一更新（比如 25.12.6 → 25.12.7），内核 hash 变了，源也要跟着重编，这就是为什么每次官方发新版我都要先重编软件源、再发固件。
+
+一句话总结：**kmod 只认 hash 不认版本号，内核配置和官方一致才能装官方 kmod，改了内核就必须自己编 kmod。**
+
 ## 进阶：只编单个包
 
 改了某个包想快速验证，不用全编：
