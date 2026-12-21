@@ -32,7 +32,7 @@ source/
 ├── scripts/index.md             # 一键脚本页（不在菜单）
 ├── _data/creativity.yml         # 首页卡片滑动技能图标
 ├── css/custom.css               # 站点自定义样式（首页卡片等）
-├── img/                         # 站点级图片，只允许下面登记的 7 个文件
+├── img/                         # 站点级图片，只允许下面登记的 8 个文件
 │   ├── logo-512.png             # 站点 Logo / 头像
 │   ├── logo-192.png             # 导航栏 Logo
 │   ├── apple-touch-icon.png
@@ -40,6 +40,7 @@ source/
 │   ├── favicon-16x16.png
 │   ├── hero.webp                # 首页/页头横幅
 │   ├── background.webp          # 全站背景图
+│   ├── avatar-frame.png         # 作者卡头像框
 ├── CNAME                        # 自定义域名 blog.tatalvpai.vip，不要改
 ├── robots.txt
 └── manifest.json

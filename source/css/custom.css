@@ -86,3 +86,17 @@
 #article-container h3:has(+ a.btn-anzhiyu) .headerlink {
   display: none;
 }
+
+/* Author avatar frame overlay */
+.card-info .author-info-avatar {
+  position: relative;
+  overflow: visible;
+}
+.card-info .author-info-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  background: url('/img/avatar-frame.png') center / contain no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
