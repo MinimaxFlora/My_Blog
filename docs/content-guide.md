@@ -40,6 +40,7 @@ source/
 │   ├── hero.webp                # 首页/页头横幅
 │   ├── background.webp          # 全站背景图
 │   ├── avatar-frame.png         # 作者卡头像框
+│   ├── afdian.png               # 爱发电图标（技术支持页）
 ├── CNAME                        # 自定义域名 blog.tatalvpai.vip，不要改
 ├── robots.txt
 └── manifest.json

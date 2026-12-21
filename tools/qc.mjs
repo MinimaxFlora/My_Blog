@@ -18,6 +18,7 @@ const SITE_IMAGES = [
   'hero.webp',
   'background.webp',
   'avatar-frame.png',
+  'afdian.png',
 ];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const IMAGE_NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|png|jpg|jpeg|gif|svg|avif)$/;
