@@ -59,6 +59,44 @@ sed -i 's/192.168.1.1/192.168.188.1/' package/base-files/files/bin/config_genera
 
 改之前先 `grep -n "timezone\|192.168" package/base-files/files/bin/config_generate` 确认行内容，不同版本写法可能略有差异。
 
+## 内核 hash 对齐（Vermagic）
+
+自己编译的固件，内核 hash 默认和官方不一样，结果就是官方软件源里的 `kmod-*` 内核模块装不上，报错类似：
+
+```text
+Cannot satisfy the following dependencies for kmod-xxx:
+    kernel (= 6.12.122~4ccadfe0a10b67abfe7925d582844108-r1)
+```
+
+这个 hash 官方叫 **vermagic**，写在 `kernel` 包版本号 `~` 后面。它本来由内核配置算出来，配置差一点 hash 就完全不同。解决办法不是把配置改到和官方一模一样，而是编译前直接把官方的 vermagic 写进源码，让自己编出来的内核顶着官方的 hash，这样官方源的 kmod 就能装。
+
+在源码根目录执行（以 x86_64 为例，其他架构把 `x86/64` 换成自己的目标目录）：
+
+```bash
+# 取最新稳定版版本号
+latest_version="$(curl -s https://github.com/openwrt/openwrt/tags | grep -Eo "v[0-9\.]+\-*r*c*[0-9]*.tar.gz" | sed -n '/[2-9][5-9]/p' | sed -n 1p | sed 's/v//g' | sed 's/.tar.gz//g')"
+
+# 下载官方该目标的 profiles.json，里面有官方内核的 vermagic
+wget https://downloads.openwrt.org/releases/${latest_version}/targets/x86/64/profiles.json
+jq -r '.linux_kernel.vermagic' profiles.json > .vermagic
+
+# 让构建系统用这份 .vermagic，而不是自己算
+sed -i -e 's/^\(.\).*vermagic$/\1cp $(TOPDIR)\/.vermagic $(LINUX_DIR)\/.vermagic/' include/kernel-defaults.mk
+```
+
+三步分别在干什么：
+
+1. 第一条从 GitHub tags 页抓最新稳定版号（比如 `25.12.7`），免得每次手动改
+2. 官方每个目标目录下的 `profiles.json` 记录了该版本内核的 `version` 和 `vermagic`，`jq` 把 vermagic 提取到源码根目录的 `.vermagic` 文件
+3. `include/kernel-defaults.mk` 里原本有一行是构建时自己生成 vermagic 的命令，这条 `sed` 把它换成直接复制 `.vermagic` 到内核构建目录，等于强制对齐官方 hash
+
+注意两点：
+
+- 版本要对上：源码 checkout 的 tag、profiles.json 的版本、之后要装 kmod 的官方源版本，三者必须是同一个小版本（比如都是 25.12.7）
+- 这是「顶 hash」不是「真一致」：如果自己改了内核配置（加驱动、改内核功能），hash 虽然对齐了，官方 kmod 装得上但不保证能正常加载，内核 ABI 变了照样出问题。只增删用户态软件包时用这招最稳
+
+我的三个软件源（opkg / package / docker.tatalvpai.vip）走的是另一条路：用对应官方版本的 SDK 编译，SDK 里自带官方内核配置和 vermagic，编出来的 kmod 天然和官方 hash 一致。官方小版本一更新，hash 就变，源要跟着重编，所以每次官方发新版我都先重编软件源、再发固件。
+
 ## 第四步：更新并安装 feeds
 
 feeds 是 OpenWrt 的软件包仓库集合，LuCI 界面和绝大多数插件都在 feeds 里，不在主源码里：
@@ -155,44 +193,6 @@ bin/targets/<架构>/<子平台>/
 - **插件选不到**：feeds 没更新安装，或者第三方源没加对，回到第三步
 - **刷完没界面**：menuconfig 里忘了勾 luci，或者主题包没选对
 
-
-## 内核 hash 对齐（Vermagic）
-
-自己编译的固件，内核 hash 默认和官方不一样，结果就是官方软件源里的 `kmod-*` 内核模块装不上，报错类似：
-
-```text
-Cannot satisfy the following dependencies for kmod-xxx:
-    kernel (= 6.12.122~4ccadfe0a10b67abfe7925d582844108-r1)
-```
-
-这个 hash 官方叫 **vermagic**，写在 `kernel` 包版本号 `~` 后面。它本来由内核配置算出来，配置差一点 hash 就完全不同。解决办法不是把配置改到和官方一模一样，而是编译前直接把官方的 vermagic 写进源码，让自己编出来的内核顶着官方的 hash，这样官方源的 kmod 就能装。
-
-在源码根目录执行（以 x86_64 为例，其他架构把 `x86/64` 换成自己的目标目录）：
-
-```bash
-# 取最新稳定版版本号
-latest_version="$(curl -s https://github.com/openwrt/openwrt/tags | grep -Eo "v[0-9\.]+\-*r*c*[0-9]*.tar.gz" | sed -n '/[2-9][5-9]/p' | sed -n 1p | sed 's/v//g' | sed 's/.tar.gz//g')"
-
-# 下载官方该目标的 profiles.json，里面有官方内核的 vermagic
-wget https://downloads.openwrt.org/releases/${latest_version}/targets/x86/64/profiles.json
-jq -r '.linux_kernel.vermagic' profiles.json > .vermagic
-
-# 让构建系统用这份 .vermagic，而不是自己算
-sed -i -e 's/^\(.\).*vermagic$/\1cp $(TOPDIR)\/.vermagic $(LINUX_DIR)\/.vermagic/' include/kernel-defaults.mk
-```
-
-三步分别在干什么：
-
-1. 第一条从 GitHub tags 页抓最新稳定版号（比如 `25.12.7`），免得每次手动改
-2. 官方每个目标目录下的 `profiles.json` 记录了该版本内核的 `version` 和 `vermagic`，`jq` 把 vermagic 提取到源码根目录的 `.vermagic` 文件
-3. `include/kernel-defaults.mk` 里原本有一行是构建时自己生成 vermagic 的命令，这条 `sed` 把它换成直接复制 `.vermagic` 到内核构建目录，等于强制对齐官方 hash
-
-注意两点：
-
-- 版本要对上：源码 checkout 的 tag、profiles.json 的版本、之后要装 kmod 的官方源版本，三者必须是同一个小版本（比如都是 25.12.7）
-- 这是「顶 hash」不是「真一致」：如果自己改了内核配置（加驱动、改内核功能），hash 虽然对齐了，官方 kmod 装得上但不保证能正常加载，内核 ABI 变了照样出问题。只增删用户态软件包时用这招最稳
-
-我的三个软件源（opkg / package / docker.tatalvpai.vip）走的是另一条路：用对应官方版本的 SDK 编译，SDK 里自带官方内核配置和 vermagic，编出来的 kmod 天然和官方 hash 一致。官方小版本一更新，hash 就变，源要跟着重编，所以每次官方发新版我都先重编软件源、再发固件。
 
 ## 进阶：只编单个包
 
