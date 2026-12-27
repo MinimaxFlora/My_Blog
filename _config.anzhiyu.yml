@@ -133,7 +133,7 @@ favicon: /favicon.ico?v=20261220b
 
 # Avatar (头像)
 avatar:
-  img: /img/logo-512.png
+  img: /img/avatar.webp
   effect: false
 
 # Disable all banner image

@@ -18,6 +18,7 @@ const SITE_IMAGES = [
   'hero.webp',
   'background.webp',
   'avatar-frame.png',
+  'avatar.webp',
   'afdian.png',
   'gmail.svg',
   'telegram.svg',

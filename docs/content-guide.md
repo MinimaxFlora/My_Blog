@@ -40,6 +40,7 @@ source/
 │   ├── hero.webp                # 首页/页头横幅
 │   ├── background.webp          # 全站背景图
 │   ├── avatar-frame.png         # 作者卡头像框
+│   ├── avatar.webp              # 作者头像（圆形裁剪）
 │   ├── afdian.png               # 爱发电图标（技术支持页）
 │   ├── gmail.svg                # Gmail 官方图标（技术支持页）
 │   ├── telegram.svg             # Telegram 官方图标（技术支持页）
