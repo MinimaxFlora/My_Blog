@@ -13,6 +13,12 @@ ZeroWrt 7.4 内核版是我从源码编译的 x86_64 固件：源码是 zerowrt 
 
 <!-- more -->
 
+## 界面一览
+
+{% asset_img 01-screenshots.webp ZeroWrt 界面拼图：概览、FullCone 防火墙、Docker、OTA 在线升级、软件源、NFTables %}
+
+六个页面依次是：系统概览、FullCone 防火墙、Docker、OTA 在线升级、软件源、NFTables，点开图片可看大图。
+
 ## 下载固件
 
 <div class="download-box">
