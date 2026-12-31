@@ -1,7 +1,7 @@
 ---
 title: ESXi 8.0 集成驱动版：RTL 网卡 + NVMe + 中文管理界面，家用小主机也能装
 date: 2027-01-01 00:48:14
-updated: 2027-01-01 00:54:27
+updated: 2027-01-01 00:58:17
 categories:
   - 教程
 tags: [ESXi, VMware, 虚拟化, 软路由]
@@ -37,8 +37,6 @@ keywords: ESXi,VMware,RTL8125,NVMe,虚拟化,集成驱动
 集成版镜像和详细说明在 QQ 群「探索无限」群文件，文件夹「ESXi 增强集成版（NVMe + RTL）」，群里也有问题反馈和更新通知，平时聊固件、软路由、虚拟化。QQ 群号：1128603251，搜索群号或点下面按钮加群。
 
 {% btn https://qm.qq.com/q/iQwfnBCu4g,加群获取集成版镜像,,blue larger %}
-
-备用与校验来源：GitHub 仓库 [MinimaxFlora/VMware_vSphere_Hypervisor](https://github.com/MinimaxFlora/VMware_vSphere_Hypervisor/releases) 的 Releases。
 
 两个版本，选一个即可：
 
@@ -106,7 +104,9 @@ CPU 不在官方支持名单时，安装中途会弹出不受支持 CPU 的警�
 
 在电脑浏览器打开 `https://主机IP/ui`（例如 `https://192.168.1.10/ui`），证书警告点「继续访问」即可。用 root 账号和安装时设的密码登录。
 
-管理页面官方自带简体中文：浏览器语言是中文时一般自动显示中文；如果还是英文，在登录页的语言选项或登录后右上角用户菜单里切换为简体中文。
+管理页面官方自带简体中文：浏览器语言是中文时一般自动显示中文；如果还是英文，在登录页的语言选项或登录后右上角用户菜单里切换为简体中文。装完登录进去就是下面这样，导航器、主机、虚拟机、存储、网络全是中文：
+
+{% asset_img 04-host-client-zh.webp ESXi Host Client 简体中文管理界面，版本 8.0 Update 3 %}
 
 ## 验收：确认驱动真的打进去了
 
@@ -150,4 +150,4 @@ OSData 大小在安装分区时决定，装完再改不了。确认装的是集�
 
 本集成版为非官方定制，与 Broadcom / VMware 官方无关，VMware、ESXi 是 Broadcom 旗下 VMware 的商标。仅供技术交流学习，请在拥有合法授权的环境中使用；安装前务必备份数据，安装会清空目标盘。
 
-项目地址：[github.com/MinimaxFlora/VMware_vSphere_Hypervisor](https://github.com/MinimaxFlora/VMware_vSphere_Hypervisor)。下载和交流进 QQ 群「探索无限」（群号 1128603251），群文件文件夹「ESXi 增强集成版（NVMe + RTL）」。
+下载和交流进 QQ 群「探索无限」（群号 1128603251），群文件文件夹「ESXi 增强集成版（NVMe + RTL）」。
