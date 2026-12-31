@@ -21,7 +21,6 @@ source/
 ├── about/index.md               # 关于页
 ├── categories/index.md          # 分类页（type: categories，不要改）
 ├── tags/index.md                # 标签页（type: tags，不要改）
-├── vps/index.md                 # 顶部菜单页：VPS 推荐
 ├── api-relay/index.md           # 顶部菜单页：API 中转站推荐
 ├── ai-recharge/index.md         # 顶部菜单页：AI 代充推荐
 # 公益服务其余三项为外链：在线订阅转换 sub.tatalvpai.vip、Github 加速 gh-proxy.tatalvpai.vip/gh-proxy/、Docker 加速 dc.tatalvpai.vip、ProxyIP 验证 proxy.tatalvpai.vip、TS 影视 moon.tatalvpai.vip（MoonTV）
@@ -113,7 +112,7 @@ keywords: 关键词一,关键词二
 
 允许的分类（新增分类必须先改本文和 `tools/qc.mjs` 的 `ALLOWED_CATEGORIES`）：
 
-`AI科普` / `教程` / `随笔` / `生活` / `资源` / `公告` / `机场测评`
+`AI科普` / `教程` / `随笔` / `生活` / `资源` / `公告` / `机场测评` / `VPS推荐`
 
 文件名（slug）规则（QC 强制）：小写英文 kebab-case，只用字母、数字、连字符，
 如 `openwrt-pppoe-fix.md`。发布后不要改 slug，改了 URL 就变、旧链接失效；

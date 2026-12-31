@@ -7,7 +7,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const POSTS_DIR = join(ROOT, 'source/_posts');
 const SITE_IMG_DIR = join(ROOT, 'source/img');
 const DOMAIN = 'blog.tatalvpai.vip';
-const ALLOWED_CATEGORIES = ['AI科普', '教程', '随笔', '生活', '资源', '公告', '机场测评'];
+const ALLOWED_CATEGORIES = ['AI科普', '教程', '随笔', '生活', '资源', '公告', '机场测评', 'VPS推荐'];
 const IMAGE_EXTS = ['.webp', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.avif'];
 const SITE_IMAGES = [
   'logo-512.png',
@@ -110,6 +110,11 @@ const themeConfig = read('_config.anzhiyu.yml');
 if (themeConfig.includes('/airport/')) err('_config.anzhiyu.yml', '机场推荐必须直达 /categories/机场测评/，不许指向 /airport/ 中转页');
 if ((themeConfig.match(/\/categories\/机场测评\//g) ?? []).length < 3) {
   err('_config.anzhiyu.yml', '菜单、页脚、首页卡片三处机场推荐都必须指向 /categories/机场测评/');
+}
+// Same for VPS推荐: straight to the category list, no /vps/ relay page.
+if (themeConfig.includes('/vps/')) err('_config.anzhiyu.yml', 'VPS 推荐必须直达 /categories/VPS推荐/，不许指向 /vps/ 中转页');
+if ((themeConfig.match(/\/categories\/VPS推荐\//g) ?? []).length < 3) {
+  err('_config.anzhiyu.yml', '菜单、页脚、首页卡片三处 VPS 推荐都必须指向 /categories/VPS推荐/');
 }
 // The theme fork's favicon.ico (node_modules/hexo-theme-anzhiyu/source/) is replaced with
 // the site logo; check it exists so the tab icon never falls back.

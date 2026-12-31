@@ -1,7 +1,7 @@
 menu:
   站长推荐:
     机场推荐: /categories/机场测评/ || anzhiyu-icon-paper-plane
-    VPS 推荐: /vps/ || anzhiyu-icon-fire
+    VPS 推荐: /categories/VPS推荐/ || anzhiyu-icon-fire
     API 中转站推荐: /api-relay/ || anzhiyu-icon-link
     AI 代充推荐: /ai-recharge/ || anzhiyu-icon-lightbulb
   公益服务:
@@ -492,7 +492,7 @@ footer:
           - title: 机场推荐
             link: /categories/机场测评/
           - title: VPS 推荐
-            link: /vps/
+            link: /categories/VPS推荐/
           - title: API 中转站推荐
             link: /api-relay/
           - title: AI 代充推荐
@@ -1055,7 +1055,7 @@ home_top:
       class: blue
       icon: anzhiyu-icon-dove
     - name: VPS 推荐
-      path: /vps/
+      path: /categories/VPS推荐/
       shadow: var(--anzhiyu-shadow-red)
       class: red
       icon: anzhiyu-icon-fire
