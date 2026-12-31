@@ -1,7 +1,7 @@
 ---
 title: MT798x U-Boot 刷机全教程：73 款机型 BL2/FIP 解析，DHCP 网页恢复不用改 IP
 date: 2026-12-28 17:52:00
-updated: 2026-12-28 17:52:00
+updated: 2027-01-01 00:52:09
 categories:
   - 教程
 tags: [U-Boot, MT798x, OpenWrt, 路由器, 刷机]
@@ -15,7 +15,7 @@ keywords: MT798x,U-Boot,BL2,FIP,bl-mt798x-dhcpd,网页恢复,刷机教程
 
 我把上游全部 **73 款机型**（MT7981 / MT7986 / MT7987 / MT7988）的 BL2 和 FIP 都编译好了，一台机器一个文件，不用自己搭环境编译。本文从「BL2 和 FIP 到底是干嘛的」讲起，到选文件、刷入、进恢复界面、刷固件、救砖排查，一步不落。新手照着做，老手看参数和原理。
 
-{% btn https://github.com/MinimaxFlora/OpenWrt-Action/releases/tag/uboot,下载 BL2 / FIP（73 款机型）,,blue larger %}
+{% btn https://qm.qq.com/q/iQwfnBCu4g,加群获取 BL2 / FIP（73 款机型）,,blue larger %}
 
 先说三句最重要的话，后面所有内容都建立在这三句上：
 
@@ -236,8 +236,8 @@ sha256sum -c sha256sums
 
 ## 下载与交流
 
-- 下载地址：[OpenWrt-Action uboot 发布页](https://github.com/MinimaxFlora/OpenWrt-Action/releases/tag/uboot)，73 款机型的 BL2、FIP 和 sha256 校验文件都在里面。
+- 下载方式：73 款机型的 BL2、FIP 和 sha256 校验文件在 QQ 群【探索无限】群文件，进群下载。
 - 源码：[Yuzhii0718/bl-mt798x-dhcpd](https://github.com/Yuzhii0718/bl-mt798x-dhcpd)，基于 hanwckf 的 bl-mt798x 二次开发，感谢上游作者。
-- 刷机交流、固件更新和问题反馈，欢迎加 QQ 群【探索无限】（群号 1128603251）：[点此加群](https://qm.qq.com/q/lKAWsR1hJe)。
+- 刷机交流、固件更新和问题反馈，欢迎加 QQ 群【探索无限】（群号 1128603251）：[点此加群](https://qm.qq.com/q/iQwfnBCu4g)。
 
 最后提醒一句：刷机有风险，操作前请备份，刷错文件或断电造成的变砖需自行承担。祝刷机顺利，一次点亮。
