@@ -1,7 +1,7 @@
 ---
 title: ESXi 8.0 集成驱动版：RTL 网卡 + NVMe + 中文管理界面，家用小主机也能装
 date: 2027-01-01 00:48:14
-updated: 2027-01-01 00:48:14
+updated: 2027-01-01 00:54:27
 categories:
   - 教程
 tags: [ESXi, VMware, 虚拟化, 软路由]
@@ -34,7 +34,7 @@ keywords: ESXi,VMware,RTL8125,NVMe,虚拟化,集成驱动
 
 ## 下载
 
-集成版镜像和详细说明在 QQ 群「探索无限」群文件，文件夹「探索无限·维文独家ESXi集成版(NVMe+RTL)」，群里也有问题反馈和更新通知，平时聊固件、软路由、虚拟化。QQ 群号：1128603251，搜索群号或点下面按钮加群。
+集成版镜像和详细说明在 QQ 群「探索无限」群文件，文件夹「ESXi 增强集成版（NVMe + RTL）」，群里也有问题反馈和更新通知，平时聊固件、软路由、虚拟化。QQ 群号：1128603251，搜索群号或点下面按钮加群。
 
 {% btn https://qm.qq.com/q/iQwfnBCu4g,加群获取集成版镜像,,blue larger %}
 
@@ -150,4 +150,4 @@ OSData 大小在安装分区时决定，装完再改不了。确认装的是集�
 
 本集成版为非官方定制，与 Broadcom / VMware 官方无关，VMware、ESXi 是 Broadcom 旗下 VMware 的商标。仅供技术交流学习，请在拥有合法授权的环境中使用；安装前务必备份数据，安装会清空目标盘。
 
-项目地址：[github.com/MinimaxFlora/VMware_vSphere_Hypervisor](https://github.com/MinimaxFlora/VMware_vSphere_Hypervisor)。下载和交流进 QQ 群「探索无限」（群号 1128603251），群文件文件夹「探索无限·维文独家ESXi集成版(NVMe+RTL)」。
+项目地址：[github.com/MinimaxFlora/VMware_vSphere_Hypervisor](https://github.com/MinimaxFlora/VMware_vSphere_Hypervisor)。下载和交流进 QQ 群「探索无限」（群号 1128603251），群文件文件夹「ESXi 增强集成版（NVMe + RTL）」。

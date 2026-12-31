@@ -1,7 +1,7 @@
 ---
 title: VMware Workstation 简体中文汉化教程：纯文件替换，主界面托盘网络编辑器全中文
 date: 2027-01-01 00:51:07
-updated: 2027-01-01 00:51:07
+updated: 2027-01-01 00:54:39
 categories:
   - 教程
 tags: [VMware, Workstation, 汉化, 虚拟机]
@@ -37,7 +37,7 @@ keywords: VMware Workstation,汉化,简体中文,zh_CN,虚拟机
 
 ## 下载
 
-汉化包和官方原版安装包都在 QQ 群「探索无限」群文件，群里也有问题反馈和更新通知，平时聊固件、软路由、虚拟化。QQ 群号：1128603251，搜索群号或点下面按钮加群。
+汉化包和官方原版安装包都在 QQ 群「探索无限」群文件，文件夹「VMware Workstation Pro 汉化版」，群里也有问题反馈和更新通知，平时聊固件、软路由、虚拟化。QQ 群号：1128603251，搜索群号或点下面按钮加群。
 
 {% btn https://qm.qq.com/q/iQwfnBCu4g,加群获取汉化包,,blue larger %}
 
@@ -220,4 +220,4 @@ Get-FileHash .\VMware-Workstation-26H2-zh_CN.zip -Algorithm SHA256
 
 汉化资源与部署方式致谢 [Lunsit/VMware-Workstation-zh_CN](https://github.com/Lunsit/VMware-Workstation-zh_CN)，虚拟网络编辑器补丁参考 [FUHUACHEN0803/VMware-Workstation-zh_CN](https://github.com/FUHUACHEN0803/VMware-Workstation-zh_CN) 并按每个 build 独立定位验证。旧版官方中文资源来源：VMware Workstation 17.6.4。
 
-项目地址：[github.com/MinimaxFlora/VMwareWorkstation-zh_CN](https://github.com/MinimaxFlora/VMwareWorkstation-zh_CN)。下载和交流进 QQ 群「探索无限」（群号 1128603251），群文件里有汉化包和官方原版。
+项目地址：[github.com/MinimaxFlora/VMwareWorkstation-zh_CN](https://github.com/MinimaxFlora/VMwareWorkstation-zh_CN)。下载和交流进 QQ 群「探索无限」（群号 1128603251），群文件文件夹「VMware Workstation Pro 汉化版」里有汉化包和官方原版。
