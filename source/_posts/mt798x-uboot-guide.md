@@ -1,7 +1,7 @@
 ---
 title: MT798x U-Boot 刷机全教程：73 款机型 BL2/FIP 解析，DHCP 网页恢复不用改 IP
 date: 2026-12-28 17:52:00
-updated: 2027-01-01 00:52:09
+updated: 2027-01-01 00:56:00
 categories:
   - 教程
 tags: [U-Boot, MT798x, OpenWrt, 路由器, 刷机]
@@ -236,7 +236,7 @@ sha256sum -c sha256sums
 
 ## 下载与交流
 
-- 下载方式：73 款机型的 BL2、FIP 和 sha256 校验文件在 QQ 群【探索无限】群文件，进群下载。
+- 下载方式：73 款机型的 BL2、FIP 和 sha256 校验文件在 QQ 群【探索无限】群文件，文件夹「MediaTek 系列不死 Uboot」，加群获取。
 - 源码：[Yuzhii0718/bl-mt798x-dhcpd](https://github.com/Yuzhii0718/bl-mt798x-dhcpd)，基于 hanwckf 的 bl-mt798x 二次开发，感谢上游作者。
 - 刷机交流、固件更新和问题反馈，欢迎加 QQ 群【探索无限】（群号 1128603251）：[点此加群](https://qm.qq.com/q/iQwfnBCu4g)。
 
