@@ -1,7 +1,7 @@
 ---
 title: VMware Workstation 简体中文汉化教程：纯文件替换，主界面托盘网络编辑器全中文
 date: 2027-01-01 00:51:07
-updated: 2027-01-01 00:58:17
+updated: 2027-01-01 01:00:22
 categories:
   - 教程
 tags: [VMware, Workstation, 汉化, 虚拟机]
@@ -22,6 +22,14 @@ keywords: VMware Workstation,汉化,简体中文,zh_CN,虚拟机
 - **虚拟网络编辑器**：中文。包内 `vmwarebase.dll` 与 `vmnetcfg.exe` 已预先打好汉化补丁（语言判定修复 + 标题「虚拟网络编辑器」），直接覆盖。
 
 没有汉化的部分也说清楚：在线帮助、日志文件、命令行工具和客户机内的 VMware Tools 仍为英文，这几部分没有可替换的翻译文件。
+
+汉化完就是下面这样，主界面菜单、主页全是中文（截图为 26H2）：
+
+{% asset_img 01-main-zh.webp VMware Workstation Pro 26H2 汉化后主界面，菜单与主页为简体中文 %}
+
+虚拟网络编辑器也是中文，桥接、NAT、仅主机模式一目了然：
+
+{% asset_img 02-vmnetcfg-zh.webp 汉化后的虚拟网络编辑器，VMnet0 桥接模式、VMnet1 仅主机、VMnet8 NAT %}
 
 ## 适用版本：必须严格对应
 
